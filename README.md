@@ -16,6 +16,7 @@ The script only creates symlinks and never overwrites existing files. Edits in t
 | Path | Purpose |
 | --- | --- |
 | `CLAUDE.md` | Global rules loaded into every Claude Code session |
+| `PROJECTS.md` | Project registry: spoken names to paths and repos |
 | `FRICTION.md` | Log of agent behaviour I didn't want; the input for every change |
 | `skills/` | My skills (`_template/` is skipped by install) |
 | `skill-tests/` | Fixtures to check a skill change actually helps |

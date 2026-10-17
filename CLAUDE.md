@@ -25,6 +25,14 @@
 - For Holistics work, validate AML before claiming it works, and run AQL against real data before quoting numbers.
 - When delegating to subagents, give each a checkable success criterion, then check their output against it before using it.
 
+## Projects
+
+- Resolve spoken project names to paths and repositories with `~/Documents/Dev/agent-config/PROJECTS.md`; do not guess them.
+
+## Delegation
+
+- Before spawning subagents or running work in parallel, load `delegating-subagents`.
+
 ## Feedback loop
 
 - When I correct you on something that would apply again, propose a one-line addition to this file or the relevant skill in `~/Documents/Dev/agent-config`, and log the friction in `FRICTION.md` there.

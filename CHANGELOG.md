@@ -6,6 +6,11 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Added
 
+- Replace the starter `clear-writing` with the full skill from lelouvincx/agent-skills, including its reference files.
+- Add `bigquery-query` (from lelouvincx/agent-skills) with dbt lookup pointed at local `holistics/dbt` clones.
+- Add `delegating-subagents`, adapted from lelouvincx/agent-skills for Claude Code agent types.
+- Add `diagram-design` from cathrynlavery/diagram-design (MIT, `f3622cf`) with a local workflow adapted from lelouvincx/agent-skills.
+- Add `PROJECTS.md` project registry and point `CLAUDE.md` to it.
 - Global `CLAUDE.md` with decision rules, a "Claims and decisions I made" closing section, and verification-before-done.
 - `clear-writing` skill for client-facing, findings and technical writing.
 - Friction log, skill template, skill-test fixtures, install script and CI checks.
