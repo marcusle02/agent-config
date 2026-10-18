@@ -11,6 +11,8 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 - Add `delegating-subagents`, adapted from lelouvincx/agent-skills for Claude Code agent types.
 - Add `diagram-design` from cathrynlavery/diagram-design (MIT, `f3622cf`) with a local workflow adapted from lelouvincx/agent-skills.
 - Add `PROJECTS.md` project registry and point `CLAUDE.md` to it.
+- Add `fix-agent` skill and PR template: "friction:" in any thread becomes a reviewed PR that fixes the cause, following Chinh's fix-in-thread approach.
+- Add the agent-config workflow loop diagram under `artifacts/`.
 - Global `CLAUDE.md` with decision rules, a "Claims and decisions I made" closing section, and verification-before-done.
 - `clear-writing` skill for client-facing, findings and technical writing.
 - Friction log, skill template, skill-test fixtures, install script and CI checks.

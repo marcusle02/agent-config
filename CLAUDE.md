@@ -35,4 +35,5 @@
 
 ## Feedback loop
 
-- When I correct you on something that would apply again, propose a one-line addition to this file or the relevant skill in `~/Documents/Dev/agent-config`, and log the friction in `FRICTION.md` there.
+- When I start a message with "friction:" or ask you to fix a skill or rule, load `fix-agent`. It opens a PR on `~/Documents/Dev/agent-config` for me to review.
+- When I correct you without asking for a fix and the correction would apply again, ask once whether to run `fix-agent`.
