@@ -28,9 +28,9 @@ The script only creates symlinks and never overwrites existing files. Edits in t
 
 ## The loop
 
-1. Agent does something I dislike → one line in `FRICTION.md`.
-2. Weekly: pick repeated items → add a rule to `CLAUDE.md` or a skill.
-3. If it's a skill change, add a fixture in `skill-tests/` and rerun.
-4. Commit with a `CHANGELOG.md` entry.
+1. Agent does something I dislike → say `friction: …` in the thread.
+2. `fix-agent` finds the owning file (`global/CLAUDE.md` or a skill), edits it on a branch, adds a fixture, and opens a PR.
+3. I review and merge, then `git pull` so the live links pick it up.
+4. Unclear or one-off items stay in `FRICTION.md` until they repeat.
 
 Add infrastructure only when a real limit forces it.
