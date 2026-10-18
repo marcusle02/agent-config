@@ -5,5 +5,6 @@ One line per time an agent did something I didn't want. Review weekly; turn repe
 | Date | What happened | Category | Fixed by |
 | --- | --- | --- | --- |
 | 2026-10-17 | _example: summary padded with restated question_ | writing | |
+| 2026-10-18 | Investigation doc put related docs in an end "References" section and drafted goals Marcus wanted to write himself | writing | this PR |
 
 Categories: writing, verification, asked-too-much, asked-too-little, hallucination, holistics, tooling.

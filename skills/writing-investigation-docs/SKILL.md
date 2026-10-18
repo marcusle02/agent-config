@@ -44,6 +44,11 @@ Bad shape:
 
 Replace this with the evidence spine from the process.
 
+## Doc stack and goals
+
+- Start the document with a callout holding status, author and last-updated date. Put related docs (RFCs, guides, past incidents, local files) in a toggle named "Doc stack" inside that callout. Do not add a references section at the end.
+- If the document has a goals section, leave it as an empty heading. The author defines goals; do not draft them.
+
 ## Extra pruning trigger
 
 If the document still feels long or repetitive after the process, load `clear-writing` and apply its agent-facing duplication, no-op and sprawl checks.

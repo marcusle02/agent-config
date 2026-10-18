@@ -4,6 +4,10 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ## [Unreleased]
 
+### Changed
+
+- `writing-investigation-docs`: related docs go in a "Doc stack" toggle inside the top callout, not an end references section, and goals sections stay empty for the author, because Marcus writes goals himself and wants context links up front.
+
 ### Removed
 
 - Remove Springboard from `PROJECTS.md`; it is not relevant to this registry.
