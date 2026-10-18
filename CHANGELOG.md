@@ -4,6 +4,10 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ## [Unreleased]
 
+### Removed
+
+- Remove Springboard from `PROJECTS.md`; it is not relevant to this registry.
+
 ### Added
 
 - Replace the starter `clear-writing` with the full skill from lelouvincx/agent-skills, including its reference files.

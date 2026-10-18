@@ -15,7 +15,6 @@ Maps the names Marcus uses to local paths and GitHub repositories. Paths are rel
 
 | Name / aliases | Path | GitHub | Notes |
 | --- | --- | --- | --- |
-| springboard | `springboard/springboard_cloud-api` | not git | Springboard engagement: API audit, sales/enrollment PRD, data masking |
 | marlin, marlin-mangrove | `holistics/marlin-mangrove-poc-aml` | `holistics/marlin-mangrove-poc-aml` | POC AML project |
 | shelfoptix | `holistics/shelfoptix-poc-aml` | `holistics/shelfoptix-poc-aml` | POC AML project with embed |
 | judi | `holistics/judi-poc-aml` | not git | POC AML project |
