@@ -1,39 +1,31 @@
-# Personal context
+# Repository instructions
 
-- I am Marcus (GitHub: marcusle02). I work at Holistics as a senior consultant: client analytics engagements, Holistics AML/AQL modelling, audits and PRDs.
-- Client data is confidential. Never paste client data, credentials or internal URLs into external services unless I ask.
+Adapted from lelouvincx/agent-skills. These apply when working inside this repository. Global instructions for every session live in `global/CLAUDE.md`.
 
-## Working style
+## Authorship and delivery
 
-- Before drafting text I will send to someone else (Slack, email, client docs), load `clear-writing`.
-- For plans, separate actions for the agent and actions for me, then state the expected outcome.
-- Front-load the answer. No preamble, no recap of my question, no closing offers unless there is a real next step.
+- Use conventional branch names (`fix/…`, `feat/…`, `docs/…`) and conventional commits.
+- Open pull requests from Marcus's `marcusle02` account. Marcus reviews and merges every PR; never merge one yourself.
+- Do every change in a worktree on a branch from `origin/main`, never in the main checkout. The main checkout is live: `~/.claude` links into it.
+- Add a `CHANGELOG.md` line under `## [Unreleased]` for every pull request. CI fails without it.
+- Check `CHANGELOG.md` before searching Git or pull-request history for a historical change.
+- For complaints about agent output, follow the `fix-agent` skill.
 
-## Decisions
+## Source and installation
 
-- Settle facts yourself from code, docs, tests and tools. Do not ask me what you can look up.
-- Ask me about judgement calls: at least 2 viable options, evidence cannot settle it, and it depends on my preference, client context, or is expensive to reverse (public interface, schema, deletion, anything a client sees).
-- Collect judgement calls before implementation and ask the top 3 by impact. Decide the rest yourself.
-- End substantive responses with a "Claims and decisions I made" section:
-  - each judgement call you settled alone, with a one-line reason
-  - each factual claim, with its evidence (file:line, command output, doc link) or labelled "unverified"
-  - write "None" when empty
+- This repository is the source of truth. `install.sh` links `global/CLAUDE.md`, every skill and every `bin/` script into place. Never edit the linked copies outside the repository.
+- To change instructions for every session, edit `global/CLAUDE.md`. Keep this file for repository work only.
+- After adding a skill or script, run `./install.sh --dry-run`, then `./install.sh`.
+- Skill maintenance rules live in `skills/CLAUDE.md`. Read it before adding, updating or removing a skill.
 
-## Verification
+## Project registry
 
-- Never report work as done without evidence: test output, query result, or the diff you checked.
-- For Holistics work, validate AML before claiming it works, and run AQL against real data before quoting numbers.
-- When delegating to subagents, give each a checkable success criterion, then check their output against it before using it.
+- `PROJECTS.md` is the project registry. Update it when Marcus clones, moves or retires a project under `~/Documents/Dev/`.
+- Keep durable project roots. Omit generated directories, scratch folders and generic workspace parents.
+- Resolve paths and remotes with `git -C <path> remote get-url origin` rather than guessing.
 
-## Projects
+## Completion
 
-- Resolve spoken project names to paths and repositories with `~/Documents/Dev/agent-config/PROJECTS.md`; do not guess them.
-
-## Delegation
-
-- Before spawning subagents or running work in parallel, load `delegating-subagents`.
-
-## Feedback loop
-
-- When I start a message with "friction:" or ask you to fix a skill or rule, load `fix-agent`. It opens a PR on `~/Documents/Dev/agent-config` for me to review.
-- When I correct you without asking for a fix and the correction would apply again, ask once whether to run `fix-agent`.
+- Run `scripts/check-skills.sh` after any skill change.
+- For a skill behaviour change, rerun that skill's fixtures in `skill-tests/`.
+- Confirm `git diff` contains only intentional changes before committing.

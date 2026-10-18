@@ -6,7 +6,7 @@ My Claude Code standards, skills and feedback loop. Inspired by [lelouvincx/agen
 
 ```bash
 ./install.sh --dry-run   # preview
-./install.sh             # link CLAUDE.md and skills into ~/.claude
+./install.sh             # link global/CLAUDE.md, skills and bin/ scripts
 ```
 
 The script only creates symlinks and never overwrites existing files. Edits in this repo take effect immediately.
@@ -15,12 +15,15 @@ The script only creates symlinks and never overwrites existing files. Edits in t
 
 | Path | Purpose |
 | --- | --- |
-| `CLAUDE.md` | Global rules loaded into every Claude Code session |
+| `global/CLAUDE.md` | Global rules loaded into every Claude Code session |
+| `CLAUDE.md` | Instructions for working inside this repo |
 | `PROJECTS.md` | Project registry: spoken names to paths and repos |
 | `FRICTION.md` | Log of agent behaviour I didn't want; the input for every change |
-| `skills/` | My skills (`_template/` is skipped by install) |
+| `skills/` | My skills; `skills/CLAUDE.md` has maintenance rules, `skills/SOURCES.md` lists upstreams |
+| `bin/` | CLI scripts linked into `~/.local/bin` (`readai`) |
 | `skill-tests/` | Fixtures to check a skill change actually helps |
 | `scripts/check-skills.sh` | Validates skill frontmatter |
+| `artifacts/` | Diagrams and other generated visuals |
 | `CHANGELOG.md` | Every standard I added, and why |
 
 ## The loop

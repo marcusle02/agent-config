@@ -6,9 +6,9 @@ Maps the names Marcus uses to local paths and GitHub repositories. Paths are rel
 
 | Name / aliases | Path | GitHub | Notes |
 | --- | --- | --- | --- |
-| agent-config | `agent-config` | `marcusle02/agent-config` | this repo: CLAUDE.md, skills, friction log |
-| presales, presales-improvement | `holistics/presales-improvement` | `marcusle02/presales-improvement` | presales-call coaching from Read.ai calls |
-| flashcards | `flashcards` | local git, no remote | spaced-repetition flashcard web app |
+| agent-config | `agent-config` | `marcusle02/agent-config` | this repo: `global/CLAUDE.md`, skills, `bin/`, friction log; changes go through `fix-agent` PRs |
+| presales, presales-improvement | `holistics/presales-improvement` | `marcusle02/presales-improvement` | presales-call coaching from Read.ai calls; fetch transcripts with the `readai` skill |
+| flashcards | `flashcards` | local git, no remote | spaced-repetition flashcard web app; candidate deck target for `teach` glossaries |
 | ai-study | `ai_study` | not git | AI coding crash course notes |
 
 ## Client engagements and POCs
@@ -60,3 +60,11 @@ Maps the names Marcus uses to local paths and GitHub repositories. Paths are rel
 | gtm | `holistics/gtm` | `holistics/gtm` | go-to-market collateral and competitive notes |
 | deploy | `holistics/deploy` | `holistics/deploy` | deployment playbooks |
 | internal-skills | `holistics/internal-skills` | `holistics/internal-skills` | Holistics internal agent skills |
+
+## Reference repositories
+
+Cloned for reading, not for active work.
+
+| Name / aliases | Path | GitHub | Notes |
+| --- | --- | --- | --- |
+| excalidraw-skill | `holistics/excalidraw-diagram-skill` | `coleam00/excalidraw-diagram-skill` | Excalidraw diagram skill; compare with `diagram-design` |

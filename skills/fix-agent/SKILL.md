@@ -26,7 +26,7 @@ Decide which file should own the fix:
 | Cause | Fix in |
 | --- | --- |
 | A skill handled its task badly | `skills/<name>/SKILL.md` or its reference files |
-| Behaviour across all tasks | `CLAUDE.md` |
+| Behaviour across all tasks | `global/CLAUDE.md` |
 | The wrong skill loaded, or the right one did not | the `description` of the skills involved |
 | Specific to one client or project | that project's own `CLAUDE.md`, not this repo; tell Marcus and stop |
 | One-off wording preference | `FRICTION.md` only, no rule change |

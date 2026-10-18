@@ -13,6 +13,11 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 - Add `PROJECTS.md` project registry and point `CLAUDE.md` to it.
 - Add `fix-agent` skill and PR template: "friction:" in any thread becomes a reviewed PR that fixes the cause, following Chinh's fix-in-thread approach.
 - Add the agent-config workflow loop diagram under `artifacts/`.
+- Add `email`, `proto`, `readai` (with `bin/readai`) and `writing-investigation-docs` from lelouvincx/agent-skills, with the email account table reset for Marcus.
+- Vendor `notion`, `show-me` and `teach` from their MIT upstreams with Chinh's personal overlays, adapted for Claude Code.
+- Add repository instructions (`CLAUDE.md`) and skill maintenance instructions (`skills/CLAUDE.md`, `skills/SOURCES.md`); move global rules to `global/CLAUDE.md` so the two do not collide.
+- Install `bin/` scripts into `~/.local/bin`.
+- Update `PROJECTS.md` with skill links per project and a reference-repositories section.
 - Global `CLAUDE.md` with decision rules, a "Claims and decisions I made" closing section, and verification-before-done.
 - `clear-writing` skill for client-facing, findings and technical writing.
 - Friction log, skill template, skill-test fixtures, install script and CI checks.
