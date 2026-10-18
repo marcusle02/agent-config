@@ -1,6 +1,6 @@
 ---
 name: fix-agent
-description: Turns Marcus's complaint about agent output into a pull request on the agent-config repo that fixes the cause. Use when Marcus starts a message with "friction:" or "/fix-agent", or says he did not like an output and wants the skill, CLAUDE.md or rules fixed.
+description: Turns Marcus's complaint about agent output into a pull request on the agent-config repo that fixes the cause. Use when Marcus starts a message with "friction:" or "/fix-agent", or says an output was not what Marcus wanted and asks for the skill, CLAUDE.md or rules fixed.
 ---
 
 # Fix agent
