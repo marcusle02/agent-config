@@ -47,7 +47,7 @@ Replace this with the evidence spine from the process.
 ## Doc stack and goals
 
 - Start the document with a callout holding status, author and last-updated date. Put related docs (RFCs, guides, past incidents, local files) in a toggle named "Doc stack" inside that callout. Do not add a references section at the end.
-- If the document has a goals section, leave it as an empty heading. The author defines goals; do not draft them.
+- The author defines goals. Add a goals section only when the prompt asks for one. If the prompt states goals, edit them into clear text with `clear-writing`, keeping their meaning and number, and add none of your own. If it asks for goals but states none, leave the section as an empty heading.
 
 ## Extra pruning trigger
 
