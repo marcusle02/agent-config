@@ -6,6 +6,10 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Changed
 
+- `notion`: add "Writing records" rules (bullets, one identity-and-status line per item, toggle per table, parent toggle per source that rolls up its children, noise dropped or moved inside the toggle), and trigger the skill before any Notion page write. Why: Airbyte migration page records came out verbose and flat.
+
+### Changed
+
 - `writing-investigation-docs`: related docs go in a "Doc stack" toggle inside the top callout, not an end references section, and goals sections stay empty for the author, because Marcus writes goals himself and wants context links up front.
 
 ### Removed

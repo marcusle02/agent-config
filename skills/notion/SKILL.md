@@ -1,6 +1,6 @@
 ---
 name: notion
-description: Manage Notion pages, databases, and comments from the command line. Search, view, create, and edit content in your Notion workspace.
+description: Manage Notion pages, databases, and comments from the command line. Search, view, create, and edit content in your Notion workspace. Use before writing or restructuring content in a Notion page, including through the Notion MCP tools.
 allowed-tools: Bash(notion-cli:*)
 ---
 
@@ -213,6 +213,17 @@ notion-cli search "api" --json | jq '.[] | .title'
 Upstream: lox/notion-cli (MIT), `skills/notion/SKILL.md` at `aa6f492`. Requires `notion-cli`; when it is not installed, use the Notion MCP tools instead with the same preferences.
 
 - When writing any content in Notion, prefer writing it as a subpage.
+
+### Writing records
+
+Notion pages here are track records, not reports. Write them for a reader who scans:
+
+- Use bullets, not paragraphs.
+- Give each item one line: its identity and its status (for example `` `src_hubspot.contacts` — last updated 2026-09-13 — 145,741 rows `` or `HubSpot → BigQuery — active, 5 streams`). Add only the fields the reader asked for.
+- Put one toggle per table when recording table schemas. The summary is the item line; the column list (name | type | nullable) goes inside.
+- Group items under a parent toggle per source or dataset. Its summary rolls up the children, for example table count and last updated as the max of the children's.
+- For connections or pipelines, "sync config" means only what shapes the data: per stream, sync mode, cursor and primary key. Leave out schedule, namespace, prefix, reasons for changes and selected-field counts, even inside toggles, unless the reader names them.
+- Drop other noise, such as leftover or temp-object counts. If it might still matter, move it inside the toggle, never into the summary line.
 
 ### Shortcuts
 
