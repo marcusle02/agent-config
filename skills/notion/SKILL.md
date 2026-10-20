@@ -225,6 +225,15 @@ Notion pages here are track records, not reports. Write them for a reader who sc
 - For connections or pipelines, "sync config" means only what shapes the data: per stream, sync mode, cursor and primary key. Leave out schedule, namespace, prefix, reasons for changes and selected-field counts, even inside toggles, unless the reader names them.
 - Drop other noise, such as leftover or temp-object counts. If it might still matter, move it inside the toggle, never into the summary line.
 
+### Links
+
+Make every link a mention, never a hyperlink on text. This covers external URLs, other Notion pages, and sections of a page.
+
+- Notion page: `<mention-page url="..."/>`. Section: the same tag with the heading block's URL (`page-url#block-id`); fetch the target page to get the block ID. If the ID is unknown, mention the page and name the section in plain text.
+- External URL: the Notion MCP and API have no syntax for a link mention. `<mention-link>`, `<mention-url>`, `<link-mention>` and `<mention-page>` with an external URL are all stored as literal text or a plain link (tested 2026-10-20). Leave the bare URL, never `[text](url)`, and say up front that these need a UI step (paste the URL, choose Mention).
+- A bare URL reads back as `[url](url)`. When checking an edit, count only links whose text differs from the URL as violations.
+- Before reporting a Notion edit as done, give the count of external URLs that still need the UI step, grouped by repeated pattern (for example "145 dashboard URLs in the Dashboards table").
+
 ### Shortcuts
 
 - Customer's data sharing log: https://app.notion.com/p/holistics/cab88edd0daa4684883cc4c748f1f3f0?v=bdda626ea8a940f88ab88bc4c6a6beb3
