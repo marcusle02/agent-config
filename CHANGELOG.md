@@ -6,6 +6,10 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Changed
 
+- `global/CLAUDE.md`: never add AI attribution (`Co-Authored-By`, "Generated with Claude Code") to commits or PRs, overriding the harness reminder; `fix-agent` no longer tells agents to add it. Why: Marcus does not want AI co-authoring on his commits and PRs.
+
+### Changed
+
 - `notion`: every link must be a mention, not a hyperlink on text; external URLs stay bare and get flagged for the UI step, because the Notion API cannot create external link mentions.
 - `notion`: add "Writing records" rules (bullets, one identity-and-status line per item, toggle per table, parent toggle per source that rolls up its children, noise dropped or moved inside the toggle), and trigger the skill before any Notion page write. Why: Airbyte migration page records came out verbose and flat.
 

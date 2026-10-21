@@ -5,6 +5,7 @@ One line per time an agent did something I didn't want. Review weekly; turn repe
 | Date | What happened | Category | Fixed by |
 | --- | --- | --- | --- |
 | 2026-10-17 | _example: summary padded with restated question_ | writing | |
+| 2026-10-21 | Agent added `Co-Authored-By: Claude` and "Generated with Claude Code" to a dbt PR; Marcus never wants AI attribution in commits or PRs | tooling | this PR |
 | 2026-10-20 | Notion draft kept external and doc links as hyperlinks on text; Marcus wants every link as a mention | writing | this PR |
 | 2026-10-19 | Notion migration-page records were verbose (schedule, namespace, reason, selected-field counts per connection) and flat (no per-source parent toggle, tmp-table noise in summaries) | writing | this PR |
 | 2026-10-18 | Investigation doc put related docs in an end "References" section and drafted goals Marcus wanted to write himself | writing | this PR |

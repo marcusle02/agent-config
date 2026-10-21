@@ -73,7 +73,7 @@ gh pr create --title "fix(<target>): <what changed>" --body-file <body-file>
 cd ~/Documents/Dev/agent-config && git worktree remove "../agent-config-$slug"
 ```
 
-Fill the body from `.github/PULL_REQUEST_TEMPLATE.md`. End the commit message and PR body with the attribution lines the session requires.
+Fill the body from `.github/PULL_REQUEST_TEMPLATE.md`.
 
 ## 6. Report
 
