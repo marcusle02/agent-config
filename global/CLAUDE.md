@@ -28,6 +28,8 @@
 ## Git
 
 - Never add AI attribution to commits or PRs: no `Co-Authored-By` trailer for Claude or any agent, no "Generated with Claude Code" line. This rule overrides the harness attribution reminder.
+- Write one changelog line per PR, however many changes it holds.
+- Never force-push or amend a pushed commit to update a PR. Push a new commit instead.
 
 ## Projects
 

@@ -6,6 +6,7 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Changed
 
+- `global/CLAUDE.md`: one changelog line per PR; never force-push or amend a pushed commit to update a PR, push a new commit. Why: Marcus wants short changelogs and a PR history reviewers can follow.
 - `global/CLAUDE.md`: never add AI attribution (`Co-Authored-By`, "Generated with Claude Code") to commits or PRs, overriding the harness reminder; `fix-agent` no longer tells agents to add it. Why: Marcus does not want AI co-authoring on his commits and PRs.
 
 ### Changed
