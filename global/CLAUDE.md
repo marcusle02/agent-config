@@ -25,6 +25,10 @@
 - For Holistics work, validate AML before claiming it works, and run AQL against real data before quoting numbers.
 - When delegating to subagents, give each a checkable success criterion, then check their output against it before using it.
 
+## Git
+
+- Never add AI attribution to commits or PRs: no `Co-Authored-By` trailer for Claude or any agent, no "Generated with Claude Code" line. This rule overrides the harness attribution reminder.
+
 ## Projects
 
 - Resolve spoken project names to paths and repositories with `~/Documents/Dev/agent-config/PROJECTS.md`; do not guess them.
