@@ -1,6 +1,6 @@
 ---
 name: fix-agent
-description: Turns Marcus's complaint about agent output into a pull request on the agent-config repo that fixes the cause. Use when Marcus starts a message with "friction:" or "/fix-agent", or says an output was not what Marcus wanted and asks for the skill, CLAUDE.md or rules fixed.
+description: Turns Marcus's complaint about agent output into a pull request on the agent-config repo that fixes the cause. Use when Marcus starts a message with "friction:" or "/fix-agent", or says an output was not what Marcus wanted and asks for the skill, AGENTS.md, CLAUDE.md or rules fixed.
 ---
 
 # Fix agent
@@ -26,9 +26,9 @@ Decide which file should own the fix:
 | Cause | Fix in |
 | --- | --- |
 | A skill handled its task badly | `skills/<name>/SKILL.md` or its reference files |
-| Behaviour across all tasks | `global/CLAUDE.md` |
+| Behaviour across all tasks | `global/AGENTS.md` |
 | The wrong skill loaded, or the right one did not | the `description` of the skills involved |
-| Specific to one client or project | that project's own `CLAUDE.md`, not this repo; tell Marcus and stop |
+| Specific to one client or project | that project's own `AGENTS.md` or `CLAUDE.md`, not this repo; tell Marcus and stop |
 | One-off wording preference | `FRICTION.md` only, no rule change |
 
 Before adding a rule, search the target file for an existing rule covering it. If one exists, the fix is to sharpen or move that rule, not to add another.
