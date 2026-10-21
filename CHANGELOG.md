@@ -6,6 +6,7 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Changed
 
+- Make the repo agent-neutral, following lelouvincx/agent-skills: rename `global/CLAUDE.md`, `CLAUDE.md` and `skills/CLAUDE.md` to `AGENTS.md` (keeping `CLAUDE.md` symlinks), link `global/AGENTS.md` into Claude Code, Amp and Codex, link skills into the shared `~/.agents/skills`, and add `amp/settings.json` with Amp commit trailers off. `install.sh` now relinks its own links after a rename. Why: Marcus also uses Amp, Codex and Cursor and wants one set of rules for all of them.
 - `global/CLAUDE.md`: never add AI attribution (`Co-Authored-By`, "Generated with Claude Code") to commits or PRs, overriding the harness reminder; `fix-agent` no longer tells agents to add it. Why: Marcus does not want AI co-authoring on his commits and PRs.
 
 ### Changed
