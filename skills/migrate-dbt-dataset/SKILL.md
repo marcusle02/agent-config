@@ -92,7 +92,7 @@ Done when: the plain build's output is saved, every model shows matching columns
 ### 5. Open a draft PR and triage CI
 
 1. Find the links. Search Notion for the migration ticket or doc, and Linear for a ticket. Use only links you found; if none exist, say so to the user.
-2. Render the saved `dbt build` output to a PNG (for example with a terminal screenshot tool such as `freeze`). Keep it local and give the user its path. GitHub has no API for PR image uploads, and the image must never go to a public URL.
+2. Render the saved `dbt build` output to a PNG (for example, convert the ANSI log to HTML and capture it with headless Chrome `--screenshot`). Keep it local and give the user its path. GitHub has no API for PR image uploads, and the image must never go to a public URL.
 3. Commit with a conventional commit, push, and open a draft PR with the repo's PR template. The body has these sections:
    - Summary: short. What moved where, the schema-diff table, and the removed fields with their impact.
    - Links: the Notion page or pages, plus the Linear ticket if one exists.
