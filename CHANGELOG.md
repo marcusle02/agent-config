@@ -4,6 +4,10 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ## [Unreleased]
 
+### Added
+
+- Add `migrate-dbt-dataset`: 5 steps for moving dbt sources to a new BigQuery dataset (environment, schema diff, downstream impact, dev build, draft PR and CI triage), with bundled schema-diff and removed-field SQL. Why: the HubSpot Airbyte Destinations V2 migration taught lessons worth reusing, such as keeping loader-only differences out of diffs and stopping only on breaking changes.
+
 ### Changed
 
 - `delegating-subagents`: treat `/s` as a trigger to spawn a subagent with the rest of the message as the brief. Why: Marcus wants a short prefix for delegation.
