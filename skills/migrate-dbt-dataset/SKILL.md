@@ -76,36 +76,42 @@ Done when: every removed or retyped field has a row, and the user has decided on
 2. Update the staging models to read the typed columns. Keep each staging model's output columns and types unchanged.
 3. Add a dbt-repo CHANGELOG entry if the repo requires one.
 4. Run sqlfluff on the changed models. Rename unnest aliases that shadow a source column, and aliases that are reserved words (`stage` trips RF04).
-5. Build a prod state to defer to: create a temporary git worktree at HEAD and run `dbt parse --target prod --target-path <state_dir>` there.
-6. Build in dev: `dbt build --select source:<src>+ --exclude resource_type:snapshot --defer --favor-state --state <state_dir>`. Exclude snapshots because state comparison between a dev parse and a prod parse marks them modified for no reason.
-7. For each built model, compare dev with prod on row count and on column names and types. Compare rows only if the user asks.
-8. For each test warning, check whether prod has the same warning, through Elementary `elementary_test_results` or by running the compiled test SQL against the prod relation.
-9. Before you blame the migration for a schema diff, check the prod table's `last_modified_time`. A stale prod table causes false diffs.
-10. Remove the temporary worktree and state directory.
+5. Run `dbt ls -s source:<src>+ --resource-type snapshot`. If it lists any snapshot, add `--exclude resource_type:snapshot` to the build commands below.
+6. Build in dev with the plain command a teammate can rerun: `dbt build -s source:<src>+` on the default dev target. Save its terminal output: it is the How to Test evidence in step 5.
+7. If a warning or failure may come from a stale parent, confirm it with a deferred build. Without defer, parents outside the selection come from `dev_*` copies, which may be stale: in our run, stale dev Zoho tables caused 2 dev-only warnings. To defer:
+   - create a temporary git worktree at HEAD and run `dbt parse --target prod --target-path <state_dir>` there
+   - run `dbt build -s source:<src>+ --exclude resource_type:snapshot --defer --favor-state --state <state_dir>`. Snapshots are always excluded here, because comparing a dev parse with a prod parse marks them modified for no reason.
+8. For each built model, compare dev with prod on row count and on column names and types. Compare rows only if the user asks.
+9. For each test warning or failure, check whether prod has it too, through Elementary `elementary_test_results` or by running the compiled test SQL against the prod relation.
+10. Before you blame the migration for a schema diff, check the prod table's `last_modified_time`. A stale prod table causes false diffs.
+11. Remove any temporary worktree and state directory.
+12. Report value changes (see the gotchas) to the user in the thread. They stay out of the PR.
 
-Done when: the dev build passes, every model shows matching columns and types (or an explained difference), every warning is classed as new or pre-existing, and no temporary worktree remains.
+Done when: the plain build's output is saved, every model shows matching columns and types (or an explained difference), every warning and failure is classed as also in prod or new, and no temporary worktree remains.
 
 ### 5. Open a draft PR and triage CI
 
-1. Commit with a conventional commit, push, and open a draft PR with the repo's PR template. The body includes:
-   - the schema-diff table
-   - the removed fields and their impact
-   - the expected data changes (see the gotchas below)
-   - the dev build result
-   - after-merge actions, such as turning off the old connection
-2. Subscribe to CI and PR comments. If the subscription fails, tell the user why (for example, the agent cannot access the repo with the user's GitHub account).
-3. When CI finishes, sort each failure into new or pre-existing:
+1. Find the links. Search Notion for the migration ticket or doc, and Linear for a ticket. Use only links you found; if none exist, say so to the user.
+2. Render the saved `dbt build` output to a PNG (for example with a terminal screenshot tool such as `freeze`). Keep it local and give the user its path. GitHub has no API for PR image uploads, and the image must never go to a public URL.
+3. Commit with a conventional commit, push, and open a draft PR with the repo's PR template. The body has these sections:
+   - Summary: short. What moved where, the schema-diff table, and the removed fields with their impact.
+   - Links: the Notion page or pages, plus the Linear ticket if one exists.
+   - How to Test: the exact commands a teammate runs from the branch with dbt set up: `dbt build -s source:<src>+` on the default dev target, and `dbt test -s source:<src>+` to rerun tests. Then the result's summary lines as text, and the placeholder `<!-- SCREENSHOT: drag dbt-build.png here -->` for the user. For each warning or failure, say whether it also occurs in prod.
+   - CI status: filled in at item 6.
+   - After merge: actions such as turning off the old connection.
+4. Subscribe to CI and PR comments. If the subscription fails, tell the user why (for example, the agent cannot access the repo with the user's GitHub account).
+5. When CI finishes, sort each failure into new or pre-existing:
    - find the same failing node in other branches' recent runs: `gh run list --workflow <ci> --limit 10`, then `gh run view <id> --log | grep -E "Database Error in|Failure in test"`
    - check whether the failing node is downstream of the changed source at all
-4. Report the sorted failures. Push fixes only if the user asks. Note pre-existing failures in the PR body, and merge the base branch after their fix lands. An unrelated open CI-fix branch stays out of the migration branch: merging one in our run fixed one of two failures, conflicted, and doubled the review diff.
+6. Report the sorted failures to the user, and write the CI status section. For a failure outside the PR, say so, mark it unresolved, and list the run IDs and the fix PR if one exists. Push fixes only if the user asks. Merge the base branch after the fix lands. An unrelated open CI-fix branch stays out of the migration branch: merging one in our run fixed one of two failures, conflicted, and doubled the review diff.
 
-Done when: the draft PR is open, and every CI failure is reported as new or pre-existing with its evidence.
+Done when: the draft PR is open with all 5 sections and the screenshot placeholder, the user has the PNG path, and every CI failure is reported as new or pre-existing with its evidence.
 
 ## Gotchas
 
 - `bq query "<sql>"` fails with a confusing absl recursion error when the SQL starts with a `--` comment. Pipe the SQL through stdin.
 - `json_type(blob[key])` with a dynamic key is extremely slow on wide JSON (minutes, or never finishing, on 145k rows by 500 keys). A CTE holding `parse_json(...)` is re-evaluated for each reference. Use `json_keys()` for key sets, and a regex token scan over `to_json_string(...)` for value types. The bundled SQL does both.
 - The BigQuery JSON type normalises numbers (`1.0` becomes `1`), so a string extracted from JSON may change text.
-- Value changes can be fixes. The old Airbyte raw data had `hs_is_closed_won = true` for every HubSpot deal. Report value differences as data changes, not regressions.
+- Value changes can be fixes. The old Airbyte raw data had `hs_is_closed_won = true` for every HubSpot deal. Report value differences to the user as data changes, not regressions.
 - Typed loaders may de-duplicate arrays. HubSpot deal `contacts` lost duplicate IDs.
 - Typed timestamps keep milliseconds that old string parsing may have dropped. Use `timestamp_trunc(<col>, second)` to keep the old output.

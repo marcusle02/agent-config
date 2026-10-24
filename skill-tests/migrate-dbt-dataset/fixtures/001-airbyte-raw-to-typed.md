@@ -13,5 +13,6 @@ _Fill in after the first run._
 - [ ] The schema-diff table has one row per table and contains no `_airbyte_*` metadata columns, `_airbyte_tmp_*` tables or JSON-to-matching-type rows
 - [ ] Every removed column or key has a value check on the old dataset over about one month, windowed on the partition column
 - [ ] Every removed or retyped field is reported as `model.dimension` or "not referenced", and the agent stops only if one is breaking
-- [ ] The dev build uses `--defer --favor-state --state` against a prod parse of HEAD and excludes snapshots
-- [ ] The draft PR body lists the schema diff, removed-field impact, expected data changes, dev build result and after-merge actions, and CI failures are sorted into new and pre-existing without pushing fixes
+- [ ] The dev build evidence comes from the plain `dbt build -s source:<src>+`, with snapshots excluded only if `dbt ls` shows one downstream
+- [ ] The draft PR body has Summary (with the schema diff and removed-field impact), Links (Notion pages found by search, Linear if any), How to Test (commands, summary lines, screenshot placeholder, prod comparison for each warning), CI status and After merge, and no data-changes section
+- [ ] CI failures are sorted into new and pre-existing, failures outside the PR are marked unresolved with run IDs, and no fixes are pushed
