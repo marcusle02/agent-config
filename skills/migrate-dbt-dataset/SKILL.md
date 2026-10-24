@@ -16,11 +16,19 @@ Keep two kinds of difference apart in every step and every table you show:
 - source-level differences: streams, columns or nested keys added, removed or retyped. These can break downstream models.
 - loader-only differences: the loader's packaging, which the migration is expected to change. Leave these out of diff tables.
 
-For Airbyte, loader-only differences are:
+For Airbyte, these are the loader-only differences:
 
-- metadata columns: `_airbyte_ab_id`, `_airbyte_emitted_at` and `_airbyte_data` on the old side, `_airbyte_raw_id`, `_airbyte_extracted_at`, `_airbyte_meta` and `_airbyte_generation_id` on the new side
-- `_airbyte_tmp_*` tables
-- raw JSON values that became typed columns of the matching type: string to STRING, TIMESTAMP or DATE; number to INT64, NUMERIC or FLOAT64; boolean to BOOL; object or array to JSON
+| Difference | Old (Airbyte v1 raw) | New (Destinations V2 typed) | Why it is loader-only |
+| --- | --- | --- | --- |
+| Metadata columns | `_airbyte_ab_id`, `_airbyte_emitted_at`, `_airbyte_data` | `_airbyte_raw_id`, `_airbyte_extracted_at`, `_airbyte_meta`, `_airbyte_generation_id` | Airbyte adds them for sync bookkeeping; the source system never had them |
+| Temporary tables | `_airbyte_tmp_*` | None | Airbyte uses them during a sync; they hold no source data |
+| Table names | `_airbyte_raw_<stream>` | `<stream>` | The same stream under a new naming scheme |
+| JSON string to typed column | JSON string | STRING, TIMESTAMP, DATE, DATETIME or TIME | Airbyte types the value it used to store as JSON text |
+| JSON number to typed column | JSON number | INT64, NUMERIC, BIGNUMERIC or FLOAT64 | Airbyte types the value it used to store as JSON text |
+| JSON boolean to typed column | JSON boolean | BOOL | Airbyte types the value it used to store as JSON text |
+| JSON object or array to typed column | JSON object or array | JSON | Airbyte types the value it used to store as JSON text |
+
+Treat any difference not in this table as source-level.
 
 ## Steps
 

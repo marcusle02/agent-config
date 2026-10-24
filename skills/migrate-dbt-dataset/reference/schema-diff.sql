@@ -12,6 +12,7 @@
 --     (string -> STRING/TIMESTAMP/DATE/DATETIME/TIME, number -> INT64/NUMERIC/BIGNUMERIC/FLOAT64,
 --      boolean -> BOOL, object/array -> JSON)
 --   * _airbyte_tmp_* tables in the old dataset
+--   * table renames from _airbyte_raw_<stream> to <stream> (old_streams strips the prefix before matching)
 -- Reported: streams added/removed, top-level columns added/removed/retyped,
 -- and keys inside each listed JSON blob added/removed/retyped.
 --
