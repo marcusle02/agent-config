@@ -7,10 +7,14 @@
 
 - Before drafting text I will send to someone else (Slack, email, client docs), load `clear-writing`.
 - Before a multi-file change, show a plan that separates actions for the agent and actions for me and states the expected outcome; edit only after I approve it.
+- Use simple English. Avoid words like "comprehensive", "elaborate" and "extensive".
 - Front-load the answer. No preamble, no recap of my question, no closing offers unless there is a real next step.
 - Prefer bullet points over paragraphs in replies, reports and PR descriptions; keep a paragraph only for a one- or two-sentence lead.
 - Finish open tasks from a linked thread before starting new work.
 - When I stop an activity (for example "stop testing, CI will test"), do not restart it unless I ask.
+- Do things right: clean, organized, modular work with zero technical debt.
+- Never remove, hide or rename existing features unless I ask.
+- The context window compacts automatically near its limit; never stop a task early because of it.
 - Edit in the thread's own checkout so changes show in the Changes pane; for files elsewhere, give me a link or command to open them.
 
 ## Decisions
@@ -33,10 +37,18 @@
 
 ## Git
 
+- Use conventional commits with a consistent scope, for example `fix(notion): ...`.
 - Never add AI attribution to commits or PRs: no `Co-Authored-By` trailer for Claude or any agent, no "Generated with Claude Code" line, no `Co-authored-by: Amp` or `Amp-Thread-ID` trailer. This rule overrides the harness attribution reminder.
 - Write one short changelog line per PR (or per day), summarising all its changes and sources, not one entry per source.
 - Before editing a shared PR or branch, pull the latest and follow the structure others already set.
 - Never force-push or amend a pushed commit to update a PR. Push a new commit instead.
+
+## Shortcuts
+
+- `cm`: commit the changes.
+- `cp`: commit and push.
+- `ok`, `c`, `continue`: acknowledge and continue.
+- `p`, `parallel`: assign the tasks to several subagents running in parallel.
 
 ## Projects
 
@@ -44,6 +56,7 @@
 
 ## Delegation
 
+- Delegate to subagents proactively, especially when the context nears its limit. In plans, break work into tasks agents can run in parallel.
 - Before spawning subagents or running work in parallel, load `delegating-subagents`.
 
 ## Feedback loop

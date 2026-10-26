@@ -4,6 +4,10 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ## [Unreleased]
 
+### Changed
+
+- `global/AGENTS.md` and `delegating-subagents`: add shortcuts (`cm`, `cp`, `ok`/`c`/`continue`, `p`/`parallel`), conventional commits, simple English, zero technical debt, no removing features unasked and proactive delegation; replace the `-s` trigger with `p`. Why: Marcus adopted these from a shared CLAUDE.md.
+
 ### Added
 
 - Add `migrate-dbt-dataset`: 5 steps for moving dbt sources to a new BigQuery dataset (environment, schema diff, downstream impact, dev build, draft PR and CI triage), with bundled schema-diff and removed-field SQL. The migration PR body follows Marcus's rules: Summary, Links, How to Test with a reproducible command and screenshot, CI status, After merge, and no data-changes section. The whole body is bullet points; the Summary splits changes into "Airbyte-version changes" (loader-only) and "Source connector changes" (each with downstream impact), per source; How to Test uses one command covering every migrated source. Why: the HubSpot Airbyte Destinations V2 migration taught lessons worth reusing, such as keeping loader-only differences out of diffs and stopping only on breaking changes.
