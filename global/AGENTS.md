@@ -8,6 +8,7 @@
 - Before drafting text I will send to someone else (Slack, email, client docs), load `clear-writing`.
 - For plans, separate actions for the agent and actions for me, then state the expected outcome.
 - Front-load the answer. No preamble, no recap of my question, no closing offers unless there is a real next step.
+- Prefer bullet points over paragraphs in replies, reports and PR descriptions; keep a paragraph only for a one- or two-sentence lead.
 
 ## Decisions
 

@@ -6,6 +6,7 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Changed
 
+- `global/AGENTS.md`: prefer bullet points over paragraphs in replies, reports and PR descriptions, with at most a one- or two-sentence lead paragraph; `clear-writing` local guidance turns its "short paragraphs" Slack advice into lead plus bullets. Why: replies and PR descriptions used paragraphs where Marcus wanted bullets.
 - `global/AGENTS.md`: one changelog line per PR; never force-push or amend a pushed commit to update a PR, push a new commit. Why: Marcus wants short changelogs and a PR history reviewers can follow.
 - `delegating-subagents`: treat `-s` as a trigger to spawn a subagent with the rest of the message as the brief. Why: Marcus wants a short flag for delegation.
 - `notion`: add a "Docs Stack" section: search Notion for related docs first, list only Notion page mentions in a 📌 `blue_bg` callout with a "Docs Stack" toggle, and keep dbt, Linear and the triggering Slack thread out of it. Why: Marcus wants one consistent Docs Stack format across project pages.
