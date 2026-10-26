@@ -190,3 +190,7 @@ Check the output against the chosen mode:
 - Is the next action clear when the writing is customer-facing?
 - If the output is agent-facing, does the pointer trigger the right branches and avoid loading material every run unnecessarily?
 - Could you cut more words without losing meaning? If yes, cut them.
+
+## Local guidance
+
+- Prefer bullet points over paragraphs, as `global/AGENTS.md` requires. Where this skill says "short paragraphs", write a one- or two-sentence lead followed by bullets. Talk and video scripts keep spoken paragraphs.
