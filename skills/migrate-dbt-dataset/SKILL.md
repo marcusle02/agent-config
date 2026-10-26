@@ -72,12 +72,12 @@ Done when: every removed or retyped field has a row, and the user has decided on
 
 ### 4. Update the dbt models and run a dev build
 
-1. Update the source YAML: schema, table names and `loaded_at_field` (for example `_airbyte_extracted_at`).
-2. Update the staging models to read the typed columns. Keep each staging model's output columns and types unchanged.
+1. Update the source YAML: schema, table names and `loaded_at_field` (for example `_airbyte_extracted_at`). Replace the old source and dataset everywhere, including lists of source tables; never keep old and new side by side.
+2. Update the staging models to read the typed columns. Keep each staging model's output columns and types unchanged. Add primary-key tests on staging models only, and no other constraining tests such as `accepted_values`, unless the user asks.
 3. Add a dbt-repo CHANGELOG entry if the repo requires one.
-4. Run sqlfluff on the changed models. Rename unnest aliases that shadow a source column, and aliases that are reserved words (`stage` trips RF04).
-5. Run `dbt ls -s source:<src>+ --resource-type snapshot`. If it lists any snapshot, add `--exclude resource_type:snapshot` to the build commands below.
-6. Build in dev with the plain command a teammate can rerun: `dbt build -s source:<src>+` on the default dev target, with one `source:<src>+` selector for each migrated source in the same command. Save its terminal output: it is the How to Test evidence in step 5.
+4. Run sqlfluff on the changed models exactly as CI does, with the same templater and config. Rename unnest aliases that shadow a source column, and aliases that are reserved words (`stage` trips RF04).
+5. Run `dbt ls -s source:<src>+ --resource-type snapshot`. If it lists any snapshot, add `--exclude resource_type:snapshot` to the build commands below. Add no other `--exclude` or flag unless `dbt ls` shows it is needed.
+6. Build in dev with the plain command a teammate can rerun: `dbt build -s source:<src>+` on the default dev target, with one `source:<src>+` selector for each migrated source in the same command, and no `--defer`, state directory or temporary worktree. Save its terminal output: it is the How to Test evidence in step 5.
 7. If a warning or failure may come from a stale parent, confirm it with a deferred build. Without defer, parents outside the selection come from `dev_*` copies, which may be stale: in our run, stale dev Zoho tables caused 2 dev-only warnings. To defer:
    - create a temporary git worktree at HEAD and run `dbt parse --target prod --target-path <state_dir>` there
    - run `dbt build -s source:<src>+ --exclude resource_type:snapshot --defer --favor-state --state <state_dir>`. Snapshots are always excluded here, because comparing a dev parse with a prod parse marks them modified for no reason.
@@ -92,22 +92,23 @@ Done when: the plain build's output is saved, every model shows matching columns
 ### 5. Open a draft PR and triage CI
 
 1. Find the links. Search Notion for the migration ticket or doc, and Linear for a ticket. Use only links you found; if none exist, say so to the user.
-2. Render the saved `dbt build` output to a PNG (for example, convert the ANSI log to HTML and capture it with headless Chrome `--screenshot`). Keep it local and give the user its path. GitHub has no API for PR image uploads, and the image must never go to a public URL.
-3. Commit with a conventional commit, push, and open a draft PR with the repo's PR template. Write the whole body as bullet points, not paragraphs. The body has these sections:
-   - Summary: one bullet on what moved where, then 2 bullet lists. When the PR covers several sources, repeat both lists under a sub-bullet for each source.
-     - **Airbyte-version changes**: loader-only changes from the Airbyte upgrade, such as v1 raw `_airbyte_raw_*` JSON to Destinations V2 typed tables, metadata columns, `loaded_at_field`, table renames, JSON parsing replaced by typed columns, and number normalisation (`1.0` becomes `1`).
-     - **Source connector changes**: changes from the source connector version itself, such as streams added or removed, columns or `properties` keys added, removed or retyped, sync mode and history range. Give each one its downstream impact as `model.dimension` or "not referenced".
-   - Links: the Notion page or pages, plus the Linear ticket if one exists.
+2. Render the saved `dbt build` output to a PNG (for example, convert the ANSI log to HTML and capture it with headless Chrome `--screenshot`). Keep it local, show it to the user in the thread as an image, not only as text, and give its path. GitHub has no API for PR image uploads, and the image must never go to a public URL.
+3. Commit with a conventional commit, push, and open a draft PR titled `<Linear ID>: <summary>` (for example `DAT-123: migrate HubSpot to src_hubspot_v2`) with the repo's PR template. Write the whole body as bullet points, not paragraphs. Add no "data changes to expect downstream" or "model changes" section. The body has these sections:
+   - Summary: one bullet on what moved where, then:
+     - **Loader and tooling changes**: one table shared by every source, for loader-only changes from the Airbyte upgrade, such as v1 raw `_airbyte_raw_*` JSON to Destinations V2 typed tables, metadata columns, `loaded_at_field`, table renames, JSON parsing replaced by typed columns, and number normalisation (`1.0` becomes `1`).
+     - **<source> connector changes**: one section per source, for changes from the source connector version itself, such as streams added or removed, columns or `properties` keys added, removed or retyped, sync mode and history range. Give each a brief downstream impact as `model.dimension`. Leave out changes nothing downstream reads, such as streams no model selects.
+   - Changes: a file-level list of what the PR changes.
+   - Links: the Notion page or pages and the Linear ticket.
    - How to Test: the exact commands a teammate runs from the branch with dbt set up. Use one command that covers every migrated source, for example `dbt build -s source:src_a+ source:src_b+ source:src_c+` on the default dev target, and the same selection with `dbt test` to rerun tests. Then the result's summary lines, and the placeholder `<!-- SCREENSHOT: drag dbt-build.png here -->` for the user. For each warning or failure, say whether it also occurs in prod.
    - CI status: filled in at item 6.
    - After merge: actions such as turning off the old connection.
 4. Subscribe to CI and PR comments. If the subscription fails, tell the user why (for example, the agent cannot access the repo with the user's GitHub account).
-5. When CI finishes, sort each failure into new or pre-existing:
+5. When CI finishes, check which models it actually built, then judge it by whether the PR adds new failures, not by whether it is green. Sort each failure into new or pre-existing:
    - find the same failing node in other branches' recent runs: `gh run list --workflow <ci> --limit 10`, then `gh run view <id> --log | grep -E "Database Error in|Failure in test"`
    - check whether the failing node is downstream of the changed source at all
 6. Report the sorted failures to the user, and write the CI status section. For a failure outside the PR, say so, mark it unresolved, and list the run IDs and the fix PR if one exists. Push fixes only if the user asks. Merge the base branch after the fix lands. An unrelated open CI-fix branch stays out of the migration branch: merging one in our run fixed one of two failures, conflicted, and doubled the review diff.
 
-Done when: the draft PR is open with all 5 sections and the screenshot placeholder, the user has the PNG path, and every CI failure is reported as new or pre-existing with its evidence.
+Done when: the draft PR is open with its Linear-ID title, all 6 sections and the screenshot placeholder, the user has the PNG path, and every CI failure is reported as new or pre-existing with its evidence.
 
 ## Gotchas
 
