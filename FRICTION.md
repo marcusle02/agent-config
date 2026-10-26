@@ -4,6 +4,11 @@ One line per time an agent did something I didn't want. Review weekly; turn repe
 
 | Date | What happened | Category | Fixed by |
 | --- | --- | --- | --- |
+| 2026-10-26 | HubSpot migration: agent edited several files before showing a plan, skipped open tasks from a linked thread, and restarted testing after Marcus said CI would test | asked-too-little | this PR |
+| 2026-10-26 | HubSpot migration: agent kept re-arguing risks Marcus had already dismissed | asked-too-much | this PR |
+| 2026-10-26 | HubSpot migration: How to Test used defer and state dirs and missed sources, flags were added without `dbt ls` evidence, lint differed from CI, CI was trusted on green without checking what it built, results were text only, and stale follow-ups were carried forward | verification | this PR |
+| 2026-10-26 | HubSpot migration: PR body had per-source loader lists, data- and model-changes sections, no-impact items and no Linear ID in the title; changelog had one entry per source; a how-does-this-work question went unanswered | writing | this PR |
+| 2026-10-26 | HubSpot migration: agent added unrequested `accepted_values` and non-staging tests, kept old and new sources side by side, edited a shared branch without pulling, and edited outside the thread's checkout | tooling | this PR |
 | 2026-10-21 | Agent wrote a 4-bullet changelog entry for one PR and force-pushed amended commits to update it; Marcus wants one changelog line per PR and new commits instead of force-pushes | tooling | this PR |
 | 2026-10-17 | _example: summary padded with restated question_ | writing | |
 | 2026-10-26 | Replies and PR descriptions used paragraphs where Marcus wanted bullet points | writing | this PR |

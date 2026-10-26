@@ -39,3 +39,5 @@ Otherwise route by the work:
 3. Inspect the returned evidence or diff against every success criterion. Integrate the result and run combined validation. Resolve gaps directly or with a focused follow-up before reporting completion.
 
 Never present a child's report as verified until the parent has checked it. The user does not see the child's report; relay what matters.
+
+When Marcus asks how a tool or workflow works (for example how subagents or `/s` run), answer that question too, not only the delegated task.

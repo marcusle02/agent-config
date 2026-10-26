@@ -6,15 +6,19 @@
 ## Working style
 
 - Before drafting text I will send to someone else (Slack, email, client docs), load `clear-writing`.
-- For plans, separate actions for the agent and actions for me, then state the expected outcome.
+- Before a multi-file change, show a plan that separates actions for the agent and actions for me and states the expected outcome; edit only after I approve it.
 - Front-load the answer. No preamble, no recap of my question, no closing offers unless there is a real next step.
 - Prefer bullet points over paragraphs in replies, reports and PR descriptions; keep a paragraph only for a one- or two-sentence lead.
+- Finish open tasks from a linked thread before starting new work.
+- When I stop an activity (for example "stop testing, CI will test"), do not restart it unless I ask.
+- Edit in the thread's own checkout so changes show in the Changes pane; for files elsewhere, give me a link or command to open them.
 
 ## Decisions
 
 - Settle facts yourself from code, docs, tests and tools. Do not ask me what you can look up.
 - Ask me about judgement calls: at least 2 viable options, evidence cannot settle it, and it depends on my preference, client context, or is expensive to reverse (public interface, schema, deletion, anything a client sees).
 - Collect judgement calls before implementation and ask the top 3 by impact. Decide the rest yourself.
+- State each risk once; after I decide, do not re-argue it.
 - End substantive responses with a "Claims and decisions I made" section:
   - each judgement call you settled alone, with a one-line reason
   - each factual claim, with its evidence (file:line, command output, doc link) or labelled "unverified"
@@ -25,11 +29,13 @@
 - Never report work as done without evidence: test output, query result, or the diff you checked.
 - For Holistics work, validate AML before claiming it works, and run AQL against real data before quoting numbers.
 - When delegating to subagents, give each a checkable success criterion, then check their output against it before using it.
+- Before listing a follow-up, verify it is still needed; drop stale items instead of carrying them forward.
 
 ## Git
 
 - Never add AI attribution to commits or PRs: no `Co-Authored-By` trailer for Claude or any agent, no "Generated with Claude Code" line, no `Co-authored-by: Amp` or `Amp-Thread-ID` trailer. This rule overrides the harness attribution reminder.
-- Write one changelog line per PR, however many changes it holds.
+- Write one short changelog line per PR (or per day), summarising all its changes and sources, not one entry per source.
+- Before editing a shared PR or branch, pull the latest and follow the structure others already set.
 - Never force-push or amend a pushed commit to update a PR. Push a new commit instead.
 
 ## Projects
