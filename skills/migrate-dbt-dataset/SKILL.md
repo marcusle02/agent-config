@@ -77,7 +77,7 @@ Done when: every removed or retyped field has a row, and the user has decided on
 3. Add a dbt-repo CHANGELOG entry if the repo requires one.
 4. Run sqlfluff on the changed models. Rename unnest aliases that shadow a source column, and aliases that are reserved words (`stage` trips RF04).
 5. Run `dbt ls -s source:<src>+ --resource-type snapshot`. If it lists any snapshot, add `--exclude resource_type:snapshot` to the build commands below.
-6. Build in dev with the plain command a teammate can rerun: `dbt build -s source:<src>+` on the default dev target. Save its terminal output: it is the How to Test evidence in step 5.
+6. Build in dev with the plain command a teammate can rerun: `dbt build -s source:<src>+` on the default dev target, with one `source:<src>+` selector for each migrated source in the same command. Save its terminal output: it is the How to Test evidence in step 5.
 7. If a warning or failure may come from a stale parent, confirm it with a deferred build. Without defer, parents outside the selection come from `dev_*` copies, which may be stale: in our run, stale dev Zoho tables caused 2 dev-only warnings. To defer:
    - create a temporary git worktree at HEAD and run `dbt parse --target prod --target-path <state_dir>` there
    - run `dbt build -s source:<src>+ --exclude resource_type:snapshot --defer --favor-state --state <state_dir>`. Snapshots are always excluded here, because comparing a dev parse with a prod parse marks them modified for no reason.
@@ -93,10 +93,12 @@ Done when: the plain build's output is saved, every model shows matching columns
 
 1. Find the links. Search Notion for the migration ticket or doc, and Linear for a ticket. Use only links you found; if none exist, say so to the user.
 2. Render the saved `dbt build` output to a PNG (for example, convert the ANSI log to HTML and capture it with headless Chrome `--screenshot`). Keep it local and give the user its path. GitHub has no API for PR image uploads, and the image must never go to a public URL.
-3. Commit with a conventional commit, push, and open a draft PR with the repo's PR template. The body has these sections:
-   - Summary: short. What moved where, the schema-diff table, and the removed fields with their impact.
+3. Commit with a conventional commit, push, and open a draft PR with the repo's PR template. Write the whole body as bullet points, not paragraphs. The body has these sections:
+   - Summary: one bullet on what moved where, then 2 bullet lists. When the PR covers several sources, repeat both lists under a sub-bullet for each source.
+     - **Airbyte-version changes**: loader-only changes from the Airbyte upgrade, such as v1 raw `_airbyte_raw_*` JSON to Destinations V2 typed tables, metadata columns, `loaded_at_field`, table renames, JSON parsing replaced by typed columns, and number normalisation (`1.0` becomes `1`).
+     - **Source connector changes**: changes from the source connector version itself, such as streams added or removed, columns or `properties` keys added, removed or retyped, sync mode and history range. Give each one its downstream impact as `model.dimension` or "not referenced".
    - Links: the Notion page or pages, plus the Linear ticket if one exists.
-   - How to Test: the exact commands a teammate runs from the branch with dbt set up: `dbt build -s source:<src>+` on the default dev target, and `dbt test -s source:<src>+` to rerun tests. Then the result's summary lines as text, and the placeholder `<!-- SCREENSHOT: drag dbt-build.png here -->` for the user. For each warning or failure, say whether it also occurs in prod.
+   - How to Test: the exact commands a teammate runs from the branch with dbt set up. Use one command that covers every migrated source, for example `dbt build -s source:src_a+ source:src_b+ source:src_c+` on the default dev target, and the same selection with `dbt test` to rerun tests. Then the result's summary lines, and the placeholder `<!-- SCREENSHOT: drag dbt-build.png here -->` for the user. For each warning or failure, say whether it also occurs in prod.
    - CI status: filled in at item 6.
    - After merge: actions such as turning off the old connection.
 4. Subscribe to CI and PR comments. If the subscription fails, tell the user why (for example, the agent cannot access the repo with the user's GitHub account).
