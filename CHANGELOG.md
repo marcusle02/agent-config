@@ -6,6 +6,7 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Changed
 
+- `global/AGENTS.md`: one changelog line per PR; never force-push or amend a pushed commit to update a PR, push a new commit. Why: Marcus wants short changelogs and a PR history reviewers can follow.
 - `delegating-subagents`: treat `-s` as a trigger to spawn a subagent with the rest of the message as the brief. Why: Marcus wants a short flag for delegation.
 - `notion`: add a "Docs Stack" section: search Notion for related docs first, list only Notion page mentions in a 📌 `blue_bg` callout with a "Docs Stack" toggle, and keep dbt, Linear and the triggering Slack thread out of it. Why: Marcus wants one consistent Docs Stack format across project pages.
 - Make the repo agent-neutral, following lelouvincx/agent-skills: rename `global/CLAUDE.md`, `CLAUDE.md` and `skills/CLAUDE.md` to `AGENTS.md` (keeping `CLAUDE.md` symlinks), link `global/AGENTS.md` into Claude Code, Amp and Codex, link skills into the shared `~/.agents/skills`, and add `amp/settings.json` with Amp commit trailers off. `install.sh` now relinks its own links after a rename. Why: Marcus also uses Amp, Codex and Cursor and wants one set of rules for all of them.
