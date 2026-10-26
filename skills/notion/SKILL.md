@@ -234,6 +234,30 @@ Make every link a mention, never a hyperlink on text. This covers external URLs,
 - A bare URL reads back as `[url](url)`. When checking an edit, count only links whose text differs from the URL as violations.
 - Before reporting a Notion edit as done, give the count of external URLs that still need the UI step, grouped by repeated pattern (for example "145 dashboard URLs in the Dashboards table").
 
+### Docs Stack
+
+- Before writing the Docs Stack, search Notion for related docs.
+- List only related Notion docs, each as a page mention.
+- Put them in a callout with a blue background (`color="blue_bg"`) and a 📌 icon, holding a "Docs Stack" toggle.
+- Do not list dbt models, Linear issues or other non-Notion references there.
+- Put the Slack thread that triggered the work in the Trigger section, not the Docs Stack.
+
+Target format, from the page "DE 240: MRR Movement Reconciliation": the Docs Stack is the first block on the page, above the Trigger section, inside a synced block. Write a new synced block with no `url`:
+
+```
+<synced-block>
+<callout icon="📌" color="blue_bg">
+<toggle>
+<b>Docs Stack</b>
+
+<ul>
+<li><mention url="https://app.notion.com/p/..." /></li>
+</ul>
+</toggle>
+</callout>
+</synced-block>
+```
+
 ### Shortcuts
 
 - Customer's data sharing log: https://app.notion.com/p/holistics/cab88edd0daa4684883cc4c748f1f3f0?v=bdda626ea8a940f88ab88bc4c6a6beb3
