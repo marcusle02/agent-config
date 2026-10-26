@@ -6,7 +6,7 @@ Maps the names Marcus uses to local paths and GitHub repositories. Paths are rel
 
 | Name / aliases | Path | GitHub | Notes |
 | --- | --- | --- | --- |
-| agent-config | `agent-config` | `marcusle02/agent-config` | this repo: `global/CLAUDE.md`, skills, `bin/`, friction log; changes go through `fix-agent` PRs |
+| agent-config | `agent-config` | `marcusle02/agent-config` | this repo: `global/AGENTS.md` (shared by Claude Code, Amp, Codex, Cursor), skills, `bin/`, friction log; changes go through `fix-agent` PRs |
 | presales, presales-improvement | `holistics/presales-improvement` | `marcusle02/presales-improvement` | presales-call coaching from Read.ai calls; fetch transcripts with the `readai` skill |
 | flashcards | `flashcards` | local git, no remote | spaced-repetition flashcard web app; candidate deck target for `teach` glossaries |
 | ai-study | `ai_study` | not git | AI coding crash course notes |
