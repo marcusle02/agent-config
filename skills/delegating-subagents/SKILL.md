@@ -1,6 +1,6 @@
 ---
 name: delegating-subagents
-description: "Routes delegated work in Claude Code and verifies its outcome. Use before spawning subagents, running work in parallel, or consulting another agent, and for -s, /subagent, |subagent, btw or |btw requests."
+description: "Routes delegated work in Claude Code and verifies its outcome. Use before spawning subagents, running work in parallel, or consulting another agent, and for -s, /s, /subagent, |subagent, btw or |btw requests."
 ---
 
 # Delegating subagents
@@ -15,7 +15,7 @@ Honor explicit triggers first:
 
 | Request | Route |
 | --- | --- |
-| "Spawn a subagent", `-s`, `/subagent` or `\|subagent` | `Agent` with the remaining request as the brief |
+| "Spawn a subagent", `-s`, `/s`, `/subagent` or `\|subagent` | `Agent` with the remaining request as the brief |
 | "Run this in parallel" | several `Agent` calls in one message |
 | `btw` or `\|btw` | delegate the side question to a background `Agent` without displacing the parent task |
 | "Use a workflow" or "fan out agents" | `Workflow`, only on this explicit opt-in |

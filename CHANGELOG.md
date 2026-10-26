@@ -6,6 +6,7 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Changed
 
+- `delegating-subagents`: treat `/s` as a trigger to spawn a subagent with the rest of the message as the brief. Why: Marcus wants a short prefix for delegation.
 - `global/AGENTS.md`: prefer bullet points over paragraphs in replies, reports and PR descriptions, with at most a one- or two-sentence lead paragraph; `clear-writing` local guidance turns its "short paragraphs" Slack advice into lead plus bullets. Why: replies and PR descriptions used paragraphs where Marcus wanted bullets.
 - `global/AGENTS.md`: one changelog line per PR; never force-push or amend a pushed commit to update a PR, push a new commit. Why: Marcus wants short changelogs and a PR history reviewers can follow.
 - `delegating-subagents`: treat `-s` as a trigger to spawn a subagent with the rest of the message as the brief. Why: Marcus wants a short flag for delegation.
