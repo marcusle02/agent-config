@@ -4,6 +4,7 @@ One line per time an agent did something I didn't want. Review weekly; turn repe
 
 | Date | What happened | Category | Fixed by |
 | --- | --- | --- | --- |
+| 2026-10-27 | Changelog line lacked the Linear issue; drafted review replies explained the fix at length instead of linking the commit | writing | this PR |
 | 2026-10-27 | After data queries, the agent's reply omitted the SQL it ran; Marcus had to ask "list sql queries used" every time | missing-evidence | this PR |
 | 2026-10-27 | Agent derived a one-off-invoice rule from 10 labelled examples ("your examples gave 8 one-offs and 2 regular invoices") and applied it to the whole invoice table instead of starting from how the source system creates invoices | sample-generalisation | this PR |
 | 2026-10-26 | HubSpot migration: agent edited several files before showing a plan, skipped open tasks from a linked thread, and restarted testing after Marcus said CI would test | asked-too-little | this PR |
