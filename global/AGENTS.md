@@ -32,6 +32,7 @@
 
 - Never report work as done without evidence: test output, query result, or the diff you checked.
 - For Holistics work, validate AML before claiming it works, and run AQL against real data before quoting numbers.
+- When I ask you to query data (BigQuery, AQL or any SQL), list every query you ran in your reply, each in a `sql` code block, complete and ready to re-run.
 - When delegating to subagents, give each a checkable success criterion, then check their output against it before using it.
 - Before listing a follow-up, verify it is still needed; drop stale items instead of carrying them forward.
 

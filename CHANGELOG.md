@@ -6,6 +6,7 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Changed
 
+- `global/AGENTS.md`: after any data query (BigQuery, AQL or SQL), list every query run in `sql` code blocks, ready to re-run. Why: Marcus had to ask "list sql queries used" each time.
 - `global/AGENTS.md` and `delegating-subagents`: add shortcuts (`cm`, `cp`, `ok`/`c`/`continue`, `p`/`parallel`), conventional commits, simple English, zero technical debt, no removing features unasked and proactive delegation; replace the `-s` trigger with `p`. Why: Marcus adopted these from a shared CLAUDE.md.
 
 ### Added
