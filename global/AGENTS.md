@@ -39,7 +39,8 @@
 
 - Use conventional commits with a consistent scope, for example `fix(notion): ...`.
 - Never add AI attribution to commits or PRs: no `Co-Authored-By` trailer for Claude or any agent, no "Generated with Claude Code" line, no `Co-authored-by: Amp` or `Amp-Thread-ID` trailer. This rule overrides the harness attribution reminder.
-- Write one short changelog line per PR (or per day), summarising all its changes and sources, not one entry per source.
+- Write one short changelog line per PR, starting with its Linear issue (`- DAT-123: ...`) and summarising all its changes and sources, not one entry per source.
+- When a review comment is resolved by a commit or another PR, reply with a verb and a link only: `Fixed at <commit link>`, `Migrated Zendesk to <PR link>`.
 - Before editing a shared PR or branch, pull the latest and follow the structure others already set.
 - Never force-push or amend a pushed commit to update a PR. Push a new commit instead.
 

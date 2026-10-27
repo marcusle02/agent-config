@@ -4,6 +4,7 @@ One line per time an agent did something I didn't want. Review weekly; turn repe
 
 | Date | What happened | Category | Fixed by |
 | --- | --- | --- | --- |
+| 2026-10-27 | Changelog line lacked the Linear issue; drafted review replies explained the fix at length instead of linking the commit | writing | this PR |
 | 2026-10-26 | HubSpot migration: agent edited several files before showing a plan, skipped open tasks from a linked thread, and restarted testing after Marcus said CI would test | asked-too-little | this PR |
 | 2026-10-26 | HubSpot migration: agent kept re-arguing risks Marcus had already dismissed | asked-too-much | this PR |
 | 2026-10-26 | HubSpot migration: How to Test used defer and state dirs and missed sources, flags were added without `dbt ls` evidence, lint differed from CI, CI was trusted on green without checking what it built, results were text only, and stale follow-ups were carried forward | verification | this PR |
