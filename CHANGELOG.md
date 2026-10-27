@@ -6,6 +6,7 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Changed
 
+- `global/AGENTS.md`: when classifying records or inferring business rules, start from the source system's creation paths and use data only to confirm them; present data-derived rules as hypotheses with a verification query. Why: an agent generalised an invoice rule from 10 examples to the whole table.
 - `global/AGENTS.md` and `delegating-subagents`: add shortcuts (`cm`, `cp`, `ok`/`c`/`continue`, `p`/`parallel`), conventional commits, simple English, zero technical debt, no removing features unasked and proactive delegation; replace the `-s` trigger with `p`. Why: Marcus adopted these from a shared CLAUDE.md.
 
 ### Added
