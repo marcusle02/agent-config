@@ -34,6 +34,7 @@
 - For Holistics work, validate AML before claiming it works, and run AQL against real data before quoting numbers.
 - When delegating to subagents, give each a checkable success criterion, then check their output against it before using it.
 - Before listing a follow-up, verify it is still needed; drop stale items instead of carrying them forward.
+- When classifying records or inferring a business rule, first work out how the source system creates each kind of record (creation paths, actors, triggers) from its code, docs or API definitions; use data conditions only to confirm or describe each path. Never generalise a pattern from a few examples to the whole population: label any data-derived rule a hypothesis and give me a query that shows the deciding fields so I can verify it.
 
 ## Git
 
