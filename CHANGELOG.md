@@ -6,6 +6,7 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Changed
 
+- `global/AGENTS.md`: changelog lines start with the Linear issue, and review replies resolved by a commit or PR are a verb plus a link. Why: Marcus wants short, traceable replies and changelogs.
 - `global/AGENTS.md` and `delegating-subagents`: add shortcuts (`cm`, `cp`, `ok`/`c`/`continue`, `p`/`parallel`), conventional commits, simple English, zero technical debt, no removing features unasked and proactive delegation; replace the `-s` trigger with `p`. Why: Marcus adopted these from a shared CLAUDE.md.
 
 ### Added
