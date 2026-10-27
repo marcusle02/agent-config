@@ -11,6 +11,7 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Added
 
+- Add `add-holistics-import`: import Holistics prod DB and Orca tables into BigQuery `bigquerydw` for US, EU and SG with Holistics Data Import, prove one row per key, and add the tables to the regional tenant AML projects (SG and US by PR, EU by `sync-code`), with references for the import form's quirks and for rebuilding or retiring imports; move `data-sg`, `data-us` and `data-eu` in `PROJECTS.md` from demos to the internal data platform. Why: Append / Insert mode re-inserted full tables every 30 minutes for 20 days (78M rows for 88k IDs) before anyone noticed, and the form silently saved wrong configs.
 - Add `migrate-dbt-dataset`: 5 steps for moving dbt sources to a new BigQuery dataset (environment, schema diff, downstream impact, dev build, draft PR and CI triage), with bundled schema-diff and removed-field SQL. The migration PR body follows Marcus's rules: Summary, Links, How to Test with a reproducible command and screenshot, CI status, After merge, and no data-changes section. The whole body is bullet points; the Summary splits changes into "Airbyte-version changes" (loader-only) and "Source connector changes" (each with downstream impact), per source; How to Test uses one command covering every migrated source. Why: the HubSpot Airbyte Destinations V2 migration taught lessons worth reusing, such as keeping loader-only differences out of diffs and stopping only on breaking changes.
 
 ### Changed
