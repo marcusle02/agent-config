@@ -28,8 +28,14 @@ The leading word is evidence spine. Use it as the spine of every rewrite and pru
    - proposed solution or decision: what should change, why this option is right and what trade-off it accepts
    - validation or next step: how we know the change works, what to monitor or what remains open
    Done when each fact has exactly one home.
-4. Prune the document. Delete repeated root causes, duplicated sections and long SQL, log or runbook detail unless the reader needs them to decide. Link to supporting detail when a short finding is enough. Done when each meaning has one source of truth.
-5. Polish the prose. Use `clear-writing` for plain English without changing the evidence-first order. Done when the document is clear, short and still evidence-first.
+4. Prune the document. Delete repeated root causes, duplicated sections and long log or runbook detail unless the reader needs them to decide. Move SQL into query toggles (see "Evidence and queries"). Link to supporting detail when a short finding is enough. Done when each meaning has one source of truth.
+5. Polish the prose. Prefer short bullets over long sentences, one fact per bullet. Use `clear-writing` for plain English without changing the evidence-first order. Done when the document is clear, short and still evidence-first.
+
+## Evidence and queries
+
+- Show evidence in a table (claim | number | source), not prose.
+- Under each piece of evidence that comes from a query, add a toggle titled "Query" holding the complete, re-runnable SQL. In Notion, use `<details><summary>Query</summary>` with a ```sql block inside.
+- Give each plan or backfill step that runs SQL its own "Query" toggle. Label SQL that has not been run as "not run".
 
 ## Answer-first exception
 
