@@ -32,6 +32,8 @@
 
 - Never report work as done without evidence: test output, query result, or the diff you checked.
 - For Holistics work, validate AML before claiming it works, and run AQL against real data before quoting numbers.
+- For a dbt model change, before pushing, lint every changed model with the repo's CI linter and config (holistics/dbt: `uv run sqlfluff lint --templater=dbt <files>`, as in `.github/workflows/lint.yml`), and fix violations in lines you touched.
+- For a dbt model change, before reporting it done, build each changed model and its direct children in dev and compare them with prod: columns missing or added, type changes, and null count and share per column. Flag every all-null column and every column whose null share rose versus prod, then explain or fix it. Report the comparison as a table, with the query in a toggle or `sql` block.
 - When I ask you to query data (BigQuery, AQL or any SQL), list every query you ran in your reply, each in a `sql` code block, complete and ready to re-run.
 - When delegating to subagents, give each a checkable success criterion, then check their output against it before using it.
 - Before listing a follow-up, verify it is still needed; drop stale items instead of carrying them forward.
