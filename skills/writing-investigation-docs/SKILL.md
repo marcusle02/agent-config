@@ -37,6 +37,12 @@ The leading word is evidence spine. Use it as the spine of every rewrite and pru
 - Under each piece of evidence that comes from a query, add a toggle titled "Query" holding the complete, re-runnable SQL. In Notion, use `<details><summary>Query</summary>` with a ```sql block inside.
 - Give each plan or backfill step that runs SQL its own "Query" toggle. Label SQL that has not been run as "not run".
 
+## Lineage diagrams
+
+- When a document (investigation doc, Notion page, PR description) shows data lineage, a DAG or a model flow, draw it as a ```mermaid block with `flowchart LR`. Never draw ASCII arrows in a plain code block.
+- For a change, draw two diagrams: one titled "Before" and one titled "After".
+- Label each node with the real model or table name, such as `stg_hubspot__companies`.
+
 ## Answer-first exception
 
 For investigation docs, front-load the situation, not the fix. Do not open with the root cause, final fix or recommendation unless the reader already knows the trigger and evidence.

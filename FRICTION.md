@@ -4,6 +4,7 @@ One line per time an agent did something I didn't want. Review weekly; turn repe
 
 | Date | What happened | Category | Fixed by |
 | --- | --- | --- | --- |
+| 2026-11-05 | Lineage and before/after model flow in a doc and a Notion page were drawn as ASCII arrows in a plain code block; Marcus wants Mermaid diagrams | writing | this PR |
 | 2026-11-03 | Investigation and backfill-plan docs gave evidence as long sentences without the SQL behind each number or step; Marcus wants evidence tables, a "Query" toggle per query and short bullets | missing-evidence | this PR |
 | 2026-10-27 | Changelog line lacked the Linear issue; drafted review replies explained the fix at length instead of linking the commit | writing | this PR |
 | 2026-10-27 | After data queries, the agent's reply omitted the SQL it ran; Marcus had to ask "list sql queries used" every time | missing-evidence | this PR |
