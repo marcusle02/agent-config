@@ -75,19 +75,19 @@ Done when: every removed or retyped field has a row, and the user has decided on
 1. Update the source YAML: schema, table names and `loaded_at_field` (for example `_airbyte_extracted_at`). Replace the old source and dataset everywhere, including lists of source tables; never keep old and new side by side.
 2. Update the staging models to read the typed columns. Keep each staging model's output columns and types unchanged. Add primary-key tests on staging models only, and no other constraining tests such as `accepted_values`, unless the user asks.
 3. Add a dbt-repo CHANGELOG entry if the repo requires one.
-4. Run sqlfluff on the changed models exactly as CI does, with the same templater and config. Rename unnest aliases that shadow a source column, and aliases that are reserved words (`stage` trips RF04).
+4. Lint the changed models as the dbt lint rule in `global/AGENTS.md` says. Rename unnest aliases that shadow a source column, and aliases that are reserved words (`stage` trips RF04).
 5. Run `dbt ls -s source:<src>+ --resource-type snapshot`. If it lists any snapshot, add `--exclude resource_type:snapshot` to the build commands below. Add no other `--exclude` or flag unless `dbt ls` shows it is needed.
 6. Build in dev with the plain command a teammate can rerun: `dbt build -s source:<src>+` on the default dev target, with one `source:<src>+` selector for each migrated source in the same command, and no `--defer`, state directory or temporary worktree. Save its terminal output: it is the How to Test evidence in step 5.
 7. If a warning or failure may come from a stale parent, confirm it with a deferred build. Without defer, parents outside the selection come from `dev_*` copies, which may be stale: in our run, stale dev Zoho tables caused 2 dev-only warnings. To defer:
    - create a temporary git worktree at HEAD and run `dbt parse --target prod --target-path <state_dir>` there
    - run `dbt build -s source:<src>+ --exclude resource_type:snapshot --defer --favor-state --state <state_dir>`. Snapshots are always excluded here, because comparing a dev parse with a prod parse marks them modified for no reason.
-8. For each built model, compare dev with prod on row count and on column names and types. Compare rows only if the user asks.
+8. For each built model, compare dev with prod on row count, plus the column, type and null check in `global/AGENTS.md`. Compare rows only if the user asks.
 9. For each test warning or failure, check whether prod has it too, through Elementary `elementary_test_results` or by running the compiled test SQL against the prod relation.
 10. Before you blame the migration for a schema diff, check the prod table's `last_modified_time`. A stale prod table causes false diffs.
 11. Remove any temporary worktree and state directory.
 12. Report value changes (see the gotchas) to the user in the thread. They stay out of the PR.
 
-Done when: the plain build's output is saved, every model shows matching columns and types (or an explained difference), every warning and failure is classed as also in prod or new, and no temporary worktree remains.
+Done when: the plain build's output is saved, every model shows matching columns, types and null shares (or an explained difference), every warning and failure is classed as also in prod or new, and no temporary worktree remains.
 
 ### 5. Open a draft PR and triage CI
 
