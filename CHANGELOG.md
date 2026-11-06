@@ -6,6 +6,7 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Changed
 
+- `global/AGENTS.md`: separate PR test commands from observed results, use one fact per bullet, load the Mermaid lineage rules for PRs, and pair requested GitHub reviewers with one-line Slack DMs without authored agent prefixes or Slack confirmation links. Why: PR evidence was bundled, lineage guidance was missed, and review requests need both actions automatically.
 - `global/AGENTS.md` and `migrate-dbt-dataset`: for any dbt model change, lint changed models with the CI linter before pushing, and compare changed models and direct children in dev with prod on columns, types and null share before reporting done; the skill points to the global rule. Why: missing or all-null columns and lint violations went unreported.
 - `writing-investigation-docs`: draw data lineage, DAGs and model flow in docs, Notion pages and PR descriptions as Mermaid `flowchart LR` diagrams with real model names, one Before and one After for a change, never ASCII arrows. Why: lineage drawn as ASCII arrows was hard to read in docs and Notion.
 - `writing-investigation-docs`: show evidence in claim | number | source tables, put complete SQL in a "Query" toggle under each query-backed finding and each plan or backfill step (labelled "not run" when not run), and prefer short bullets. Why: Marcus could not review or re-run the queries behind investigation and backfill docs.

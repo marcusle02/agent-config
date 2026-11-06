@@ -4,6 +4,7 @@ One line per time an agent did something I didn't want. Review weekly; turn repe
 
 | Date | What happened | Category | Fixed by |
 | --- | --- | --- | --- |
+| 2026-11-06 | PR instructions mixed commands with bundled results and skipped the Mermaid rule; reviewer requests should add the GitHub reviewer and send a one-line Slack DM, without authored agent prefixes or thread links in confirmations | writing | this PR |
 | 2026-11-05 | dbt model changes were reported done without checking for missing or newly null columns versus the prior prod version, and without linting the changed models | verification | this PR |
 | 2026-11-05 | Lineage and before/after model flow in a doc and a Notion page were drawn as ASCII arrows in a plain code block; Marcus wants Mermaid diagrams | writing | this PR |
 | 2026-11-03 | Investigation and backfill-plan docs gave evidence as long sentences without the SQL behind each number or step; Marcus wants evidence tables, a "Query" toggle per query and short bullets | missing-evidence | this PR |

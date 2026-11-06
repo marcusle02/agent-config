@@ -9,7 +9,8 @@
 - Before a multi-file change, show a plan that separates actions for the agent and actions for me and states the expected outcome; edit only after I approve it.
 - Use simple English. Avoid words like "comprehensive", "elaborate" and "extensive".
 - Front-load the answer. No preamble, no recap of my question, no closing offers unless there is a real next step.
-- Prefer bullet points over paragraphs in replies, reports and PR descriptions; keep a paragraph only for a one- or two-sentence lead.
+- Prefer bullet points over paragraphs in replies, reports and PR descriptions; keep each bullet to one fact or action and a paragraph to a one- or two-sentence lead.
+- Keep review-request Slack DMs to one line with the PR link. Omit agent prefixes and thread links from the text you write, and omit Slack message links from the confirmation. Connector-added attribution is separate; only promise to remove it when a supported setting is verified.
 - Finish open tasks from a linked thread before starting new work.
 - When I stop an activity (for example "stop testing, CI will test"), do not restart it unless I ask.
 - Do things right: clean, organized, modular work with zero technical debt.
@@ -46,6 +47,9 @@
 - Write one short changelog line per PR, starting with its Linear issue (`- DAT-123: ...`) and summarising all its changes and sources, not one entry per source.
 - When a review comment is resolved by a commit or another PR, reply with a verb and a link only: `Fixed at <commit link>`, `Migrated Zendesk to <PR link>`.
 - Before editing a shared PR or branch, pull the latest and follow the structure others already set.
+- In PR descriptions, "How to test" contains only rerunnable commands and a brief purpose for each. Put observed results in a separate "Test results" section when needed, one check per bullet; report only results backed by actual output.
+- Before writing data lineage in a PR description, load `writing-investigation-docs` and follow its Mermaid lineage rules.
+- When I ask to add a PR reviewer, request their review on GitHub and automatically send them a one-line Slack DM with the PR link once the PR is ready to review. This request authorizes both actions; do not ask separately about the DM.
 - Never force-push or amend a pushed commit to update a PR. Push a new commit instead.
 
 ## Shortcuts
