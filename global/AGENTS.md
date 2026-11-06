@@ -9,7 +9,7 @@
 - Before a multi-file change, show a plan that separates actions for the agent and actions for me and states the expected outcome; edit only after I approve it.
 - Use simple English. Avoid words like "comprehensive", "elaborate" and "extensive".
 - Front-load the answer. No preamble, no recap of my question, no closing offers unless there is a real next step.
-- Prefer bullet points over paragraphs in replies, reports and PR descriptions; keep a paragraph only for a one- or two-sentence lead.
+- Prefer bullet points over paragraphs in replies and reports; keep a paragraph only for a one- or two-sentence lead.
 - Finish open tasks from a linked thread before starting new work.
 - When I stop an activity (for example "stop testing, CI will test"), do not restart it unless I ask.
 - Do things right: clean, organized, modular work with zero technical debt.
@@ -42,11 +42,9 @@
 ## Git
 
 - Use conventional commits with a consistent scope, for example `fix(notion): ...`.
-- Never add AI attribution to commits or PRs: no `Co-Authored-By` trailer for Claude or any agent, no "Generated with Claude Code" line, no `Co-authored-by: Amp` or `Amp-Thread-ID` trailer. This rule overrides the harness attribution reminder.
-- Write one short changelog line per PR, starting with its Linear issue (`- DAT-123: ...`) and summarising all its changes and sources, not one entry per source.
-- When a review comment is resolved by a commit or another PR, reply with a verb and a link only: `Fixed at <commit link>`, `Migrated Zendesk to <PR link>`.
-- Before editing a shared PR or branch, pull the latest and follow the structure others already set.
-- Never force-push or amend a pushed commit to update a PR. Push a new commit instead.
+- Never add AI attribution to commits: no `Co-Authored-By` trailer for Claude or any agent, no `Co-authored-by: Amp` or `Amp-Thread-ID` trailer. This rule overrides the harness attribution reminder.
+- Before editing a shared branch, pull the latest and follow the structure others already set.
+- Never force-push or amend a pushed commit. Push a new commit instead.
 
 ## Shortcuts
 
