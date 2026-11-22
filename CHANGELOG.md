@@ -6,6 +6,8 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Changed
 
+- `global/AGENTS.md`, new `no-comments` skill, Amp plugin and Claude Code Stop hook: write no code comments except licence headers, external-constraint notes, public API docs, formatter directives and issue links; fix workarounds and bug-catching lint suppressions instead of explaining them; after every code change a Comment Sicko subagent pass enforces this, and the Amp plugin and Claude Code hook send the agent back once when a turn edited code without it. Adapted from cursor/plugins pstack `no-comments` and `comment-sicko` (`792440e`, MIT). Why: agents filled diffs with narrating comments and suppressions.
+
 - Add `managing-pull-requests` with a regression fixture and move PR-specific rules out of `global/AGENTS.md`: separate test commands from observed results, use one fact per bullet, follow Mermaid lineage rules, and pair requested GitHub reviewers with one-line Slack DMs. Why: PR behavior belongs in a discoverable skill, not always-loaded global instructions.
 - `global/AGENTS.md` and `migrate-dbt-dataset`: for any dbt model change, lint changed models with the CI linter before pushing, and compare changed models and direct children in dev with prod on columns, types and null share before reporting done; the skill points to the global rule. Why: missing or all-null columns and lint violations went unreported.
 - `writing-investigation-docs`: draw data lineage, DAGs and model flow in docs, Notion pages and PR descriptions as Mermaid `flowchart LR` diagrams with real model names, one Before and one After for a change, never ASCII arrows. Why: lineage drawn as ASCII arrows was hard to read in docs and Notion.

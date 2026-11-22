@@ -17,6 +17,22 @@
 - The context window compacts automatically near its limit; never stop a task early because of it.
 - Edit in the thread's own checkout so changes show in the Changes pane; for files elsewhere, give me a link or command to open them.
 
+## Code
+
+- Write no comments in code. Make the code explain itself through names, types, extracted functions or tests.
+- Keep a comment only when it is one of these, and delete it when unsure:
+  - a legal or licence header
+  - behaviour forced by an external dependency, platform, vendor or protocol we cannot change
+  - a doc comment that defines a public API contract
+  - a formatter directive such as `// prettier-ignore`
+  - an issue or RFC link for a constraint the code cannot express
+- Never leave narration, section banners, commented-out code or comments that justify a workaround. Fix the workaround or report it open.
+- When our own code needs a comment to explain a surprise, rename, extract or retype it until the behaviour is obvious.
+- Never suppress a lint or type rule that catches real bugs (`eslint-disable`, `@ts-ignore`, `# noqa`, `-- noqa`); fix the code. Suppress only faulty or style-only rules.
+- Encode "do not remove" or "talk to X first" constraints as a type, test or lint check; if that is out of scope, report the constraint open.
+- Apply this to code you write or change; leave comments in untouched code unless I ask.
+- Before reporting any code change done, load `no-comments` and run it on your diff. I do not need to ask.
+
 ## Decisions
 
 - Settle facts yourself from code, docs, tests and tools. Do not ask me what you can look up.

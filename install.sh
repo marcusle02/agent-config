@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Link global AGENTS.md, skills, tool settings and bin scripts into every agent's config.
+# Link global AGENTS.md, skills, tool settings, Amp plugins and bin scripts into every agent's config,
+# and add the no-comments Stop hook to ~/.claude/settings.json.
 # Never overwrites files it does not own; replaces only symlinks that point into this repo.
 # Usage: ./install.sh [--dry-run]
 set -euo pipefail
@@ -57,10 +58,31 @@ done
 
 link "$REPO_DIR/amp/settings.json" "$HOME/.config/amp/settings.json"
 
+for plugin in "$REPO_DIR"/amp/plugins/*; do
+	[ -f "$plugin" ] || continue
+	link "$plugin" "$HOME/.config/amp/plugins/$(basename "$plugin")"
+done
+
 for script in "$REPO_DIR"/bin/*; do
 	[ -f "$script" ] || continue
 	link "$script" "$LOCAL_BIN/$(basename "$script")"
 done
+
+CLAUDE_SETTINGS="$HOME/.claude/settings.json"
+STOP_HOOK="$LOCAL_BIN/no-comments-stop-hook"
+if [ ! -f "$CLAUDE_SETTINGS" ]; then
+	echo "skip:    $CLAUDE_SETTINGS missing; Claude Code Stop hook not added"
+elif jq -e --arg cmd "$STOP_HOOK" '[.hooks.Stop[]?.hooks[]?.command] | index($cmd)' "$CLAUDE_SETTINGS" >/dev/null; then
+	echo "ok:      Claude Code Stop hook $STOP_HOOK"
+elif $DRY_RUN; then
+	echo "would add Claude Code Stop hook: $STOP_HOOK"
+else
+	tmp="$(mktemp)"
+	jq --arg cmd "$STOP_HOOK" '.hooks.Stop += [{hooks: [{type: "command", command: $cmd}]}]' "$CLAUDE_SETTINGS" >"$tmp"
+	cat "$tmp" >"$CLAUDE_SETTINGS"
+	rm "$tmp"
+	echo "added:   Claude Code Stop hook $STOP_HOOK"
+fi
 
 echo
 echo "Cursor has no global instructions file: paste global/AGENTS.md into Cursor > Customize > Rules > User Rules."
