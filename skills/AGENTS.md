@@ -1,6 +1,6 @@
 # Skill maintenance instructions
 
-Adapted from lelouvincx/agent-skills.
+Adapted from Chinh's agent-skills.
 
 ## Local skills
 

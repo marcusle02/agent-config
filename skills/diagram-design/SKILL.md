@@ -571,7 +571,7 @@ For an imported diagram, pixel dimensions come from the `viewBox` × scale facto
 
 ## Local workflow (Marcus)
 
-Apply this section before conflicting upstream setup, onboarding, export or validation procedures. Upstream: [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) at `f3622cf`, MIT licensed (see `LICENSE` and `THIRD_PARTY_LICENSES.md`). Local workflow adapted from lelouvincx/agent-skills.
+Apply this section before conflicting upstream setup, onboarding, export or validation procedures. Upstream: [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) at `f3622cf`, MIT licensed (see `LICENSE` and `THIRD_PARTY_LICENSES.md`). Local workflow adapted from Chinh's agent-skills.
 
 ### Output
 

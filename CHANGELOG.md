@@ -6,6 +6,7 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Changed
 
+- Name the upstream skills repo "Chinh's agent-skills" instead of its GitHub handle in docs, skill notes and `skills/SOURCES.md`. Why: Marcus asked to drop the handle.
 - `global/AGENTS.md`, new `no-comments` skill, Amp plugin and Claude Code Stop hook: write no code comments except licence headers, external-constraint notes, public API docs, formatter directives and issue links; fix workarounds and bug-catching lint suppressions instead of explaining them; after every code change a Comment Sicko subagent pass enforces this, and the Amp plugin and Claude Code hook send the agent back once when a turn edited code without it. Adapted from cursor/plugins pstack `no-comments` and `comment-sicko` (`792440e`, MIT, © 2026 Lauren Tan; credited in `skills/SOURCES.md`). Why: agents filled diffs with narrating comments and suppressions.
 
 - Add `managing-pull-requests` with a regression fixture and move PR-specific rules out of `global/AGENTS.md`: separate test commands from observed results, use one fact per bullet, follow Mermaid lineage rules, and pair requested GitHub reviewers with one-line Slack DMs. Why: PR behavior belongs in a discoverable skill, not always-loaded global instructions.
@@ -30,7 +31,7 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 - `global/AGENTS.md`: one changelog line per PR; never force-push or amend a pushed commit to update a PR, push a new commit. Why: Marcus wants short changelogs and a PR history reviewers can follow.
 - `delegating-subagents`: treat `-s` as a trigger to spawn a subagent with the rest of the message as the brief. Why: Marcus wants a short flag for delegation.
 - `notion`: add a "Docs Stack" section: search Notion for related docs first, list only Notion page mentions in a 📌 `blue_bg` callout with a "Docs Stack" toggle, and keep dbt, Linear and the triggering Slack thread out of it. Why: Marcus wants one consistent Docs Stack format across project pages.
-- Make the repo agent-neutral, following lelouvincx/agent-skills: rename `global/CLAUDE.md`, `CLAUDE.md` and `skills/CLAUDE.md` to `AGENTS.md` (keeping `CLAUDE.md` symlinks), link `global/AGENTS.md` into Claude Code, Amp and Codex, link skills into the shared `~/.agents/skills`, and add `amp/settings.json` with Amp commit trailers off. `install.sh` now relinks its own links after a rename. Why: Marcus also uses Amp, Codex and Cursor and wants one set of rules for all of them.
+- Make the repo agent-neutral, following Chinh's agent-skills: rename `global/CLAUDE.md`, `CLAUDE.md` and `skills/CLAUDE.md` to `AGENTS.md` (keeping `CLAUDE.md` symlinks), link `global/AGENTS.md` into Claude Code, Amp and Codex, link skills into the shared `~/.agents/skills`, and add `amp/settings.json` with Amp commit trailers off. `install.sh` now relinks its own links after a rename. Why: Marcus also uses Amp, Codex and Cursor and wants one set of rules for all of them.
 - `global/CLAUDE.md`: never add AI attribution (`Co-Authored-By`, "Generated with Claude Code") to commits or PRs, overriding the harness reminder; `fix-agent` no longer tells agents to add it. Why: Marcus does not want AI co-authoring on his commits and PRs.
 
 ### Changed
@@ -48,14 +49,14 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Added
 
-- Replace the starter `clear-writing` with the full skill from lelouvincx/agent-skills, including its reference files.
-- Add `bigquery-query` (from lelouvincx/agent-skills) with dbt lookup pointed at local `holistics/dbt` clones.
-- Add `delegating-subagents`, adapted from lelouvincx/agent-skills for Claude Code agent types.
-- Add `diagram-design` from cathrynlavery/diagram-design (MIT, `f3622cf`) with a local workflow adapted from lelouvincx/agent-skills.
+- Replace the starter `clear-writing` with the full skill from Chinh's agent-skills, including its reference files.
+- Add `bigquery-query` (from Chinh's agent-skills) with dbt lookup pointed at local `holistics/dbt` clones.
+- Add `delegating-subagents`, adapted from Chinh's agent-skills for Claude Code agent types.
+- Add `diagram-design` from cathrynlavery/diagram-design (MIT, `f3622cf`) with a local workflow adapted from Chinh's agent-skills.
 - Add `PROJECTS.md` project registry and point `CLAUDE.md` to it.
 - Add `fix-agent` skill and PR template: "friction:" in any thread becomes a reviewed PR that fixes the cause, following Chinh's fix-in-thread approach.
 - Add the agent-config workflow loop diagram under `artifacts/`.
-- Add `email`, `proto`, `readai` (with `bin/readai`) and `writing-investigation-docs` from lelouvincx/agent-skills, with the email account table reset for Marcus.
+- Add `email`, `proto`, `readai` (with `bin/readai`) and `writing-investigation-docs` from Chinh's agent-skills, with the email account table reset for Marcus.
 - Vendor `notion`, `show-me` and `teach` from their MIT upstreams with Chinh's personal overlays, adapted for Claude Code.
 - Add repository instructions (`CLAUDE.md`) and skill maintenance instructions (`skills/CLAUDE.md`, `skills/SOURCES.md`); move global rules to `global/CLAUDE.md` so the two do not collide.
 - Install `bin/` scripts into `~/.local/bin`.
