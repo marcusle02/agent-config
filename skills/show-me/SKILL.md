@@ -128,7 +128,7 @@ You may use one of these, you may use several, it is unlikely you will use all o
 
 ## Local guidance
 
-Upstream: humanlayer/skills (MIT), `plugins/show-me/skills/show-me/SKILL.md` at `653b641`. Local guidance adapted from lelouvincx/agent-skills. Apply this guidance before conflicting upstream instructions.
+Upstream: humanlayer/skills (MIT), `plugins/show-me/skills/show-me/SKILL.md` at `653b641`. Local guidance adapted from Chinh's agent-skills. Apply this guidance before conflicting upstream instructions.
 
 - When the visual describes existing code, inspect the relevant source first. Keep paths, symbols, types, and relationships exact.
 - Use a `text` code fence with square-corner box drawing when connections carry the meaning. Use Mermaid only when the user explicitly asks for Mermaid.
