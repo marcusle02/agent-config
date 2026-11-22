@@ -1,7 +1,5 @@
 # Skill maintenance instructions
 
-Adapted from Chinh's agent-skills.
-
 ## Local skills
 
 - Create `skills/<name>/SKILL.md` with YAML frontmatter whose `name` matches the directory, then run `./install.sh`.

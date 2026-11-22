@@ -1,6 +1,6 @@
 # agent-config
 
-My agent standards, skills and feedback loop, shared by Claude Code, Amp, Codex and Cursor. Inspired by Chinh's agent-skills.
+My agent standards, skills and feedback loop, shared by Claude Code, Amp, Codex and Cursor.
 
 ## Install
 
