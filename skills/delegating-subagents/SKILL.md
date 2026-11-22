@@ -5,8 +5,6 @@ description: "Routes delegated work in Claude Code and verifies its outcome. Use
 
 # Delegating subagents
 
-Adapted from Chinh's agent-skills for Claude Code.
-
 Delegate proactively, then choose the smallest mechanism that fits each delegated piece. Keep synthesis, integration and final verification in the parent.
 
 ## Route the request

@@ -1,6 +1,6 @@
 # Repository instructions
 
-Adapted from Chinh's agent-skills. These apply when working inside this repository. Global instructions for every session live in `global/AGENTS.md`. `CLAUDE.md` files in this repo are symlinks to the `AGENTS.md` beside them, so Claude Code and other agents read the same text.
+These apply when working inside this repository. Global instructions for every session live in `global/AGENTS.md`. `CLAUDE.md` files in this repo are symlinks to the `AGENTS.md` beside them, so Claude Code and other agents read the same text.
 
 ## Authorship and delivery
 

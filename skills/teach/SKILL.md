@@ -141,7 +141,7 @@ The user will sometimes express preferences of how they want to be taught, or th
 
 ## Lesson presentation
 
-Upstream: mattpocock/skills (MIT), `skills/productivity/teach` at `49dd158`. Local guidance adapted from Chinh's agent-skills.
+Upstream: mattpocock/skills (MIT), `skills/productivity/teach` at `49dd158`.
 
 - Teach at the level of a first-year IT undergraduate. Use plain language and define each piece of jargon before relying on it. A technical term that is the lesson's subject may be introduced by name first, but explain it immediately.
 - Make every lesson easy to skim and print. Use clear headings, short paragraphs, lists, readable spacing, and print-friendly styling.
