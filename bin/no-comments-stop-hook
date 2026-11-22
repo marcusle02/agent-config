@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+input="$(cat)"
+[ "$(jq -r '.stop_hook_active // false' <<<"$input")" = "true" ] && exit 0
+transcript="$(jq -r '.transcript_path // empty' <<<"$input")"
+[ -f "$transcript" ] || exit 0
+
+jq -s -e '
+	(map(.type == "user" and (.isMeta | not) and ((.message.content | type) == "string" or .message.content[0].type? == "text")) | rindex(true)) as $start
+	| [.[($start // 0):][] | select(.type == "assistant") | .message.content[]? | select(.type == "tool_use")] as $calls
+	| ($calls | any(.name == "Skill" and (.input.skill | tostring | test("(^|:)no-comments$"))) | not)
+		and ($calls | any(
+			(.name | IN("Edit", "Write", "MultiEdit", "NotebookEdit"))
+			and ((.input.file_path // .input.notebook_path // "") | test("\\.(ts|tsx|js|jsx|mjs|cjs|vue|svelte|py|rb|go|rs|java|kt|swift|sql|aml|sh|ipynb)$"))
+		))
+' "$transcript" >/dev/null || exit 0
+
+jq -n '{decision: "block", reason: "You changed code this turn without running no-comments. Load the no-comments skill and run it on the code you changed, then report the result."}'

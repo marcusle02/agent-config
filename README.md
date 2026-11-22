@@ -6,10 +6,10 @@ My agent standards, skills and feedback loop, shared by Claude Code, Amp, Codex 
 
 ```bash
 ./install.sh --dry-run   # preview
-./install.sh             # link global/AGENTS.md, skills, amp/settings.json and bin/ scripts
+./install.sh             # link global/AGENTS.md, skills, amp/settings.json, amp/plugins and bin/ scripts; add the Claude Code Stop hook
 ```
 
-The script only creates symlinks and never overwrites existing files. Edits in this repo take effect immediately.
+The script creates symlinks and never overwrites existing files; its one edit is adding the `no-comments` Stop hook to `~/.claude/settings.json` when missing. Edits in this repo take effect immediately.
 
 ## Where each agent reads it
 
@@ -29,10 +29,11 @@ The script only creates symlinks and never overwrites existing files. Edits in t
 | `global/AGENTS.md` | Global rules loaded into every agent session |
 | `AGENTS.md` | Instructions for working inside this repo (`CLAUDE.md` links to it) |
 | `amp/settings.json` | Amp CLI settings: no Amp commit trailers |
+| `amp/plugins/` | Amp plugins linked into `~/.config/amp/plugins` (`no-comments`: reruns the skill after code edits) |
 | `PROJECTS.md` | Project registry: spoken names to paths and repos |
 | `FRICTION.md` | Log of agent behaviour I didn't want; the input for every change |
 | `skills/` | My skills; `skills/AGENTS.md` has maintenance rules, `skills/SOURCES.md` lists upstreams |
-| `bin/` | CLI scripts linked into `~/.local/bin` (`readai`) |
+| `bin/` | CLI scripts linked into `~/.local/bin` (`readai`, `no-comments-stop-hook` for Claude Code) |
 | `skill-tests/` | Fixtures to check a skill change actually helps |
 | `scripts/check-skills.sh` | Validates skill frontmatter |
 | `artifacts/` | Diagrams and other generated visuals |
