@@ -13,7 +13,7 @@
 | show-me | humanlayer/skills `plugins/show-me/skills/show-me` | `653b641` | MIT | `## Local guidance` from lelouvincx/agent-skills; model invocation enabled; artifact path |
 | teach | mattpocock/skills `skills/productivity/teach` | `49dd158` | MIT | `## Lesson presentation` from lelouvincx/agent-skills |
 | writing-investigation-docs | lelouvincx/agent-skills `skills/writing-investigation-docs` | `a2710f6` | none stated | none |
-| no-comments | cursor/plugins `harness/pstack/claude-code/skills/no-comments` + `agents/comment-sicko.md` | `792440e` | MIT | SKILL.md rewritten without pstack dependencies (`comment-sicko` agent type, poteto-mode, `/why`, `/architect`) and set to run after every code change; Comment Sicko brief moved to `references/`, `/why` replaced with `git log -L`/`git blame` |
+| no-comments | cursor/plugins `harness/pstack/claude-code/skills/no-comments` + `agents/comment-sicko.md` | `792440e` | MIT, © 2026 Lauren Tan | SKILL.md rewritten without pstack dependencies (`comment-sicko` agent type, poteto-mode, `/why`, `/architect`) and set to run after every code change; Comment Sicko brief moved to `references/`, `/why` replaced with `git log -L`/`git blame` |
 | fix-agent | local | | | |
 
 lelouvincx/agent-skills has no licence file. Keep this repository private, and ask Chinh before sharing those skills further.
