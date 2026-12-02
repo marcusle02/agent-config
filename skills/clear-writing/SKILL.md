@@ -45,6 +45,7 @@ Completion criterion: the mode is explicit in your own mind, and the output appl
 ## Plain English rules
 
 - Use active voice. Say who does what.
+- Choose verbs whose tone matches the purpose, for example "users complain about" for problems and "users love" for praise, so a skimming reader can tell good news from bad by the verb alone.
 - Keep most sentences to 15 to 20 words. Split sentences longer than about 25 words.
 - Use everyday words where they preserve meaning:
   - use, not utilise or leverage
@@ -70,6 +71,9 @@ Completion criterion: the mode is explicit in your own mind, and the output appl
 - Introduce bullet lists with a lead-in line that ends in a colon.
 - Start bullets lowercase unless the first word is a proper noun.
 - Keep each bullet to one idea.
+- In a list, heading set or table column, give every item the same structure, tense and terms.
+- Start each item with its verb or subject, and put the words that tell items apart in the first 2 words, for example "Shipped: order 1001".
+- Give every item the same kinds of detail. Readers treat a detail only one item has, such as a version or a language, as a signal, so give it to every item or drop it.
 - Use numbered lists only for ordered steps.
 - Use descriptive link text. Do not write "click here" or "read more".
 - Write "for example" instead of "eg", and "that is" instead of "ie".
@@ -189,6 +193,7 @@ Check the output against the chosen mode:
 - Did you remove jargon, duplication, vague abstractions and marketing language?
 - Is the next action clear when the writing is customer-facing?
 - If the output is agent-facing, does the pointer trigger the right branches and avoid loading material every run unnecessarily?
+- In lists, do the first 2 words tell items apart, and do all items share one structure, tense and set of terms?
 - Could you cut more words without losing meaning? If yes, cut them.
 
 ## Local guidance
