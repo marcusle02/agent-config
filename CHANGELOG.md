@@ -6,6 +6,7 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Changed
 
+- `global/AGENTS.md`: when Marcus asks to init a notes boilerplate for an article, create an Obsidian note from the vault's reading template with properties filled and an empty body. Why: Marcus writes his own summaries and notes.
 - `clear-writing`: in lists, headings and table columns, give items one structure, tense and set of terms, put the distinguishing words first, vary items only when the difference means something, and match verb tone to the purpose. Why: AI-generated lists were hard to scan; adapted from "Five Principles for Generating Readable AI Text in Bulk" (Full Stack Data Lab).
 - Remove the private skills repo's author name, handle and "adapted from" notes from docs, skill notes and `skills/SOURCES.md`, which now lists those skills as local. Why: Marcus asked to drop them.
 - `global/AGENTS.md`, new `no-comments` skill, Amp plugin and Claude Code Stop hook: write no code comments except licence headers, external-constraint notes, public API docs, formatter directives and issue links; fix workarounds and bug-catching lint suppressions instead of explaining them; after every code change a Comment Sicko subagent pass enforces this, and the Amp plugin and Claude Code hook send the agent back once when a turn edited code without it. Adapted from cursor/plugins pstack `no-comments` and `comment-sicko` (`792440e`, MIT, © 2026 Lauren Tan; credited in `skills/SOURCES.md`). Why: agents filled diffs with narrating comments and suppressions.

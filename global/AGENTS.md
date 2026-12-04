@@ -73,6 +73,12 @@
 
 - Resolve spoken project names to paths and repositories with `~/Documents/Dev/agent-config/PROJECTS.md`; do not guess them.
 
+## Obsidian notes
+
+- My vault is `~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Marcus`; templates and their rules are in `Career/Study/_templates/` (read `README.md` there).
+- When I ask to init a notes boilerplate for an article, create one note in the folder I name from the matching `Reading - …` template. Fill the properties from the article page (author, exact title, clean source URL, dates). Keep the template's headings with empty bullets and delete its instruction comment.
+- Never summarise the article or write notes in the body; I write them myself.
+
 ## Delegation
 
 - Delegate to subagents proactively, especially when the context nears its limit. In plans, break work into tasks agents can run in parallel.
