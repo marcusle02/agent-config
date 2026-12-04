@@ -68,6 +68,7 @@
 - `cp`: commit and push.
 - `ok`, `c`, `continue`: acknowledge and continue.
 - `p`, `parallel`: assign the tasks to several subagents running in parallel.
+- `o <url>`: load `obsidian-article-note` and create an empty Obsidian note for that article.
 
 ## Projects
 
