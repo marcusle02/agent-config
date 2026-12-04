@@ -6,6 +6,7 @@ Each entry records a standard I encoded and why. Read top to bottom to see how m
 
 ### Changed
 
+- Add `skills/_warehouse-template/SKILL.md`, a placeholder skeleton for a data-warehouse skill (semantic layer first, reference-file router, adversarial SQL review, provenance footer), taken from Anthropic's article "How Anthropic enables self-service data analytics with Claude". The `_` prefix keeps it from being installed. Why: Marcus will adapt it into a real warehouse skill after analysing the use case.
 - Add `obsidian-article-note` with a fixture, and an `o <url>` shortcut in `global/AGENTS.md`: when Marcus asks to init a note or doc for an article, create an Obsidian note from the vault's reading template with properties filled and an empty body. Why: Marcus writes his own summaries and notes.
 - `clear-writing`: in lists, headings and table columns, give items one structure, tense and set of terms, put the distinguishing words first, vary items only when the difference means something, and match verb tone to the purpose. Why: AI-generated lists were hard to scan; adapted from "Five Principles for Generating Readable AI Text in Bulk" (Full Stack Data Lab).
 - Remove the private skills repo's author name, handle and "adapted from" notes from docs, skill notes and `skills/SOURCES.md`, which now lists those skills as local. Why: Marcus asked to drop them.
