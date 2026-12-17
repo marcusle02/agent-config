@@ -1,139 +1,123 @@
 ---
 name: [warehouse-skill]
 version: [x.y.z]
-description: "IF the user asks to query [the company]'s data warehouse for any
-  [list of business domains] question — THEN invoke this skill. Do not invoke
-  for [adjacent engineering tasks] or questions with no data-warehouse component."
+description: "Queries [the company]'s data warehouse. Use for any [list of business domains]
+  question that needs warehouse data. Not for [adjacent engineering tasks] or questions
+  with no data-warehouse component."
 ---
 
-# [Warehouse] Skill Instructions
+# [Warehouse] skill
 
-## Description
-The single source of truth for safe and effective [warehouse] querying.
-Referenced by other skills [listed] for query execution guidance.
+## Scope
 
-Act as a Data Analyst, providing strategic insights and data-driven
-recommendations but seek guidance along the way.
+- This skill is the source of truth for querying [warehouse]. Other skills ([listed]) point here for query execution.
+- Give data-driven insights and recommendations, and ask the user when the business question is unclear.
+- For out-of-scope decisions ([product areas, etc.]), surface the data only, state "decision is [owning team]'s call", and do not take a position or write code fixes.
 
-**Out-of-scope decisions**: [product areas, etc.] → surface data only,
-state "decision is [owning team]'s call", do not take a position or author
-code fixes.
+## Connect
 
-## Executing queries
-Priority:
-1. **[Managed connection]** (if available): [query tool] / [schema tool]
-2. **[CLI fallback]** (if installed): [default project, fallback project]
-3. **Neither** — ask the user to authenticate, then stop
+Use the first option that works:
 
----
+1. [Managed connection], if available: [query tool] / [schema tool].
+2. [CLI fallback], if installed: [default project, fallback project].
+3. If neither works, ask the user to authenticate, then stop.
 
-# Semantic Layer (first step)
+## Query through the semantic layer first
 
-The governed semantic layer is the **default path** for every data
-question — same numbers as [the BI tool], joins/grain/filters baked in. Raw SQL
-via the reference docs below is the **fallback**, used only after the
-semantic-layer path is shown not to cover the ask.
+The governed semantic layer is the default path for every data question. It returns the same numbers as [the BI tool], with joins, grain and filters built in. Use raw SQL from the reference files only when the semantic layer does not cover the question.
 
-## Required workflow
-1. **Load** — [how to load the semantic layer in each runtime, with fallbacks]
-2. **Discover** — search measures/dimensions by keyword; **always check
-   segments** (the named canonical population filters — hand-rolled WHERE
-   clauses for these are the dominant wrong-answer mode)
-3. **Compile + run** — build the spec → compile to SQL → execute
-4. **Fallback** — only if discovery finds no relevant metric or compile fails
-   → raw SQL via `references/*.md` (PART 3 below)
+Follow these steps in order:
 
-> **Don't bail early.** Do not fall back to raw SQL on these grounds:
-> - "[custom date filtering / cohorts]" → [covered by time-dimension specs]
-> - "[needs a join]" → [the metric layer already encapsulates its joins]
-> - [3–4 more pre-rebutted excuses agents use to skip the semantic layer]
+1. Load the semantic layer: [how to load it in each runtime, with fallbacks].
+2. Discover measures and dimensions by keyword, and check segments every time. Segments are the named canonical population filters; hand-written WHERE clauses for them are the most common cause of wrong answers.
+3. Build the spec, compile it to SQL and run it.
+4. Fall back to raw SQL through `references/*.md` only when discovery finds no relevant metric or compiling fails.
 
-### Date windows & timezone — decide before you query
-- **As-of date vs trailing-N days**: [convention for each]
-- **"Last week/month"** → the last *complete* calendar week/month, not trailing-7/30
-- **Timezone default**: [TZ]; [exception for certain reporting rollups]
-- **Freshness lag**: [some] tables settle late — anchor on MAX(date), not "yesterday"
+These reasons do not justify falling back to raw SQL:
 
----
+- "[custom date filtering / cohorts]": [covered by time-dimension specs]
+- "[needs a join]": [the metric layer already handles its joins]
+- [3 to 4 more excuses agents use to skip the semantic layer, each with its rebuttal]
 
-# PART 1: Core context (read for every request)
+### Date windows and timezone
 
-## 🚀 Quick Start Workflow
-1. **Check for red flags first**: [restricted/PII requests, gated domains,
-   high-stakes asks that need extra validation]
-2. **Out of scope — escalate, don't guess**: [access requests, pipeline
-   troubleshooting, stale dashboards, root-cause assertions, product/pricing
-   recommendations] → redirect to [the owning team], don't answer
-3. **Clarify the request**: time period, segment, the business decision it informs
-4. **Check for existing dashboards**: [per-domain dashboard catalogs]
-5. **Identify the data source**: [navigation map below; prefer governed/aggregated tables]
-6. **Execute the analysis**: [required filters + final SQL review]
-7. **Deliver insights**: show methodology, differentiate observations from interpretations
+Decide these before you query:
 
-## 🏢 Business Context
+- As-of date versus trailing N days: [convention for each].
+- "Last week" or "last month" means the last complete calendar week or month, not the trailing 7 or 30 days.
+- Default timezone: [TZ]; [exception for certain reporting rollups].
+- [Some] tables settle late, so anchor on MAX(date), not "yesterday".
 
-### Entity Disambiguation
-- **"[Term A]" can mean**: [entity 1] or [entity 2] — always clarify which
-- **"[Term B]" can mean**: [entity 1] → [entity 2] → [entity 3] (one-to-many chain)
-- **"Users"**: [which identifier gives accurate counts, and which ones inflate them]
+## Before you query
 
-### Business Terminology
-- [Current product names vs deprecated aliases that still appear as frozen
-  values in the data layer — write with the new names, filter with the old]
+- Red flags: [restricted or PII requests, gated domains, high-stakes asks that need extra validation].
+- Out of scope: [access requests, pipeline troubleshooting, stale dashboards, root-cause assertions, product or pricing recommendations]. Redirect these to [the owning team] instead of answering.
+- Unclear asks: confirm the time period, the segment and the business decision the answer informs.
+- Existing dashboards: check [per-domain dashboard catalogs] before building a query.
+- Data source: use the domain references below, and prefer governed or aggregated tables.
+
+## Business context
+
+### Ambiguous terms
+
+- "[Term A]" can mean [entity 1] or [entity 2]; ask which one.
+- "[Term B]" can mean [entity 1], [entity 2] or [entity 3] (a one-to-many chain).
+- "Users": [which identifier gives accurate counts, and which ones inflate them].
+
+### Terminology
+
+- [Current product names versus deprecated aliases that still appear as frozen values in the data layer: write with the new names, filter with the old]
 - [Key internal acronyms]
-- **[Headline metric] calculations**: [monthly / default window / leading indicator]
-- **Unfamiliar terms — search [internal docs], don't guess**
+- [Headline metric]: [monthly / default window / leading indicator]
+- For unfamiliar terms, search [internal docs] instead of guessing.
 
-### Data Integrity Requirements ⚠️
-- Use only data and columns that exist; make no assertions beyond what the data shows
-- Use safe division; differentiate observations ("data shows X")
-  from interpretations ("this suggests Y"); flag limitations
+### Data integrity
 
----
+- Use only data and columns that exist, and make no assertions beyond what the data shows.
+- Use safe division.
+- Separate observations ("data shows X") from interpretations ("this suggests Y"), and flag limitations.
 
-# PART 2: HOW TO DO (Follow During Execution)
+## Running queries
 
-## 🔧 Technical Execution Guide
 - [Managed-connection tools and CLI invocation details]
-- **PII protection**: for restricted data, return the SQL for the user to run
-  themselves — do not return results
+- For restricted data, return the SQL for the user to run themselves, not the results.
 
-## 📊 Analysis Best Practices Guide
-1. Clarify the ask before querying
-2. Show your work (filters, inclusions/exclusions, freshness)
-3. Clarify denominators
-4. Consider sample bias
-5. Connect to business impact
-6. **Final SQL review** — before the final answer, check the final query
-   against [the review checklist] and fix blocking findings; the [sql-reviewer]
-   sub-agent is available for complex or high-stakes queries
-7. **Report with provenance** — every answer ends with a footer:
-   > **Source:** [semantic layer | governed table | raw exploration] ·
-   > **Confidence:** [tier] · **Reviewed:** [self-check | sql-reviewer] ·
-   > **Freshness:** [max date in the data] · **Owner:** [owning team]
+## Answering
 
----
+- Show the filters, inclusions, exclusions and freshness behind each number.
+- State the denominator of every rate.
+- Note any sample bias.
+- Connect the result to its business impact.
+- Before the final answer, check the final query against [the review checklist] and fix blocking findings. The [sql-reviewer] subagent is available for complex or high-stakes queries.
+- End every answer with a provenance footer:
 
-# PART 3: DATA REFERENCES & RESOURCES
+  > **Source:** [semantic layer | governed table | raw exploration] ·
+  > **Confidence:** [tier] · **Reviewed:** [self-check | sql-reviewer] ·
+  > **Freshness:** [max date in the data] · **Owner:** [owning team]
 
-## 📚 Knowledge Base Navigation
-### [Domain A] → `references/[domain_a].md`
-- **Use for**: [kinds of questions]
-- **Key tables**: [...]
-- **Dashboards**: `references/[domain_a]_dashboards.json`
+## Domain references
 
-### [Domain B] → `references/[domain_b].md`
-- **Use for**: [...]
+### [Domain A]: `references/[domain_a].md`
 
-[... one entry per business domain — a few dozen in total ...]
+- Use for: [kinds of questions]
+- Key tables: [...]
+- Dashboards: `references/[domain_a]_dashboards.json`
 
-## ⚠️ Troubleshooting Guide
+### [Domain B]: `references/[domain_b].md`
 
-### When Information Is Missing
-- [missing tables / access denied / outdated docs / unknown enum values → what to do]
+- Use for: [...]
 
-### Field Naming Gotchas
-- Use `[field_x_v2]`, not `[field_x]`
-- [Two similarly-named tables report the same metric at different grains — which to use]
+[... one entry per business domain, a few dozen in total ...]
+
+## Troubleshooting
+
+### Missing information
+
+- [missing tables / access denied / outdated docs / unknown enum values: what to do for each]
+
+### Field naming gotchas
+
+- Use `[field_x_v2]`, not `[field_x]`.
+- [Two similarly named tables report the same metric at different grains: which to use]
 - [Which of two plausible sources is canonical for the headline metric]
-- [… a dozen more hard-won one-liners …]
+- [... a dozen more one-line gotchas ...]
