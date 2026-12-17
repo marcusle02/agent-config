@@ -19,8 +19,8 @@
 
 ## Code
 
-- Write no comments in code. Make the code explain itself through names, types, extracted functions or tests. Comments drift from the code they describe, so names and types are the safer place for intent.
-- When a repo's convention is documented code, for example a docstring on every function, match the surrounding comment density, naming and idiom instead.
+- Write no comments in code. Make the code explain itself through names, types, extracted functions or tests.
+- When a repo's convention is documented code, match the surrounding comment density, naming and idiom instead.
 - Keep a comment only when it is one of these, and delete it when unsure:
   - a legal or licence header
   - behaviour forced by an external dependency, platform, vendor or protocol we cannot change
@@ -40,7 +40,7 @@
 - Ask me about judgement calls: at least 2 viable options, evidence cannot settle it, and it depends on my preference, client context, or is expensive to reverse (public interface, schema, deletion, anything a client sees).
 - Collect judgement calls before implementation and ask the top 3 by impact. Decide the rest yourself.
 - State each risk once; after I decide, do not re-argue it.
-- When a response settles a judgement call alone or makes a factual claim I cannot check from the reply, end it with a "Claims and decisions I made" section, so I can review what you decided and verify what you asserted:
+- When a response settles a judgement call alone or makes a factual claim I cannot check from the reply, end it with a "Claims and decisions I made" section:
   - each judgement call you settled alone, with a one-line reason
   - each factual claim, with its evidence (file:line, command output, doc link) or labelled "unverified"
   - leave the section out when it would be empty
@@ -77,7 +77,7 @@
 
 ## Delegation
 
-- Delegate to subagents when parts of the work are independent and can run in parallel, or when a part's intermediate output would crowd your context. Do small, sequential or overlapping work yourself: a subagent that repeats your reads doubles the cost. In plans, mark which tasks can run in parallel.
+- Delegate to subagents when parts of the work are independent and can run in parallel, or when a part's intermediate output would crowd your context. Do small, sequential or overlapping work yourself. In plans, mark which tasks can run in parallel.
 - Before spawning subagents or running work in parallel, load `delegating-subagents`.
 
 ## Feedback loop
