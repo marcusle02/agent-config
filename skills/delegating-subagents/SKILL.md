@@ -5,7 +5,7 @@ description: "Routes delegated work in Claude Code and verifies its outcome. Use
 
 # Delegating subagents
 
-Delegate proactively, then choose the smallest mechanism that fits each delegated piece. Keep synthesis, integration and final verification in the parent.
+Delegate when it helps: independent pieces that can run in parallel, or a bounded unit whose intermediate detail would crowd the parent context. Do not hand a step to a subagent when the parent will need the same lookups itself, because both then do the work. Choose the smallest mechanism that fits each delegated piece. Keep synthesis, integration and final verification in the parent.
 
 ## Route the request
 
@@ -25,7 +25,7 @@ Otherwise route by the work:
 1. Keep simple reads, exact searches, localized edits, overlapping work and unresolved product decisions in the parent.
 2. Use `Explore` for broad read-only code discovery across many files when only the conclusion matters.
 3. Use `Plan` when one specific, high-impact design judgement remains after direct investigation.
-4. Use `general-purpose` for independent concurrent work, or a bounded unit whose intermediate detail would crowd the parent context.
+4. Use `general-purpose` for independent concurrent work, with all calls in one message, or a bounded unit whose intermediate detail would crowd the parent context.
 5. Use `fork` when the child needs the parent's full conversation context.
 6. Use `isolation: "worktree"` when parallel children write code, so their changes cannot collide.
 7. To continue a child later, use `SendMessage` with its ID; a new `Agent` call starts fresh.

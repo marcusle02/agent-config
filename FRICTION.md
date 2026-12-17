@@ -4,6 +4,7 @@ One line per time an agent did something I didn't want. Review weekly; turn repe
 
 | Date | What happened | Category | Fixed by |
 | --- | --- | --- | --- |
+| 2026-12-17 | Global rules and skills kept structure the "Unhobbling agent harnesses" article (claude.dev, 8 Dec 2026) calls anti-patterns: proactive delegation that repeated the parent's reads, a no-comments rule fixed in advance with a mandatory subagent pass on every diff, and a "Claims and decisions" section written even when empty | unhobble | this PR |
 | 2026-11-06 | PR instructions mixed commands with bundled results and skipped Mermaid; reviewer requests needed GitHub plus a one-line Slack DM, and the first fix put PR-specific rules in AGENTS.md instead of a dedicated PR skill | wrong-scope | this PR |
 | 2026-11-05 | dbt model changes were reported done without checking for missing or newly null columns versus the prior prod version, and without linting the changed models | verification | this PR |
 | 2026-11-05 | Lineage and before/after model flow in a doc and a Notion page were drawn as ASCII arrows in a plain code block; Marcus wants Mermaid diagrams | writing | this PR |
