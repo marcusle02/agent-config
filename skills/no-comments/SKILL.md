@@ -13,8 +13,8 @@ Use the files or diff Marcus names. Otherwise use the current diff against the b
 
 ## Steps
 
-1. Spawn one subagent with the scope and the brief in `references/comment-sicko.md`, word for word. It deletes comments and flags `MUST KILL` symbols; it never writes application code.
-2. Check its diff and report. Reject edits to application code, edits outside the scope, deleted keep-list comments and flags with false reasons. Before accepting a kill or keep of an `IMPORTANT` or `do not remove` comment, trace the symbol it names. Delete keeps that stay ambiguous. On a bad report, revert and rerun once with the failure named; on a second, stop and report it open.
+1. For a diff of more than about 100 changed lines or across several files, spawn one subagent with the scope and the brief in `references/comment-sicko.md`, word for word. It deletes comments and flags `MUST KILL` symbols; it never writes application code. For a smaller diff, apply the same brief yourself. When the repo's convention is documented code, such as a docstring on every function, keep comments that match it, and name the convention in the scope you pass.
+2. Check the resulting diff and report, whether you or a subagent made it. Reject edits to application code, edits outside the scope, deleted keep-list comments and flags with false reasons. Before accepting a kill or keep of an `IMPORTANT` or `do not remove` comment, trace the symbol it names. Delete keeps that stay ambiguous. On a bad report, revert and rerun once with the failure named; on a second, stop and report it open.
 3. Fix trivial flags directly: delete the dead path, drop the parameter, or use the real API.
 4. For flags that need a redesign, sketch and implement the smallest root-cause fix inside the scope. If the root cause is outside the scope, fix the in-scope part and report the rest open. Never add symptom guards.
 5. For constraint comments on our code ("do not remove", "do not change wording", "talk to X before changing"), offer the cheapest type, runtime check, test or CI lint that encodes it and wait for approval. If approved, encode it then delete the comment; otherwise delete it and report the constraint open.
@@ -22,6 +22,6 @@ Use the files or diff Marcus names. Otherwise use the current diff against the b
 
 ## Done when
 
-- Every remaining comment in the scope fits the keep list.
+- Every remaining comment in the scope fits the keep list or the repo's documented-code convention.
 - Every `MUST KILL` flag is fixed or reported open.
 - The repo's tests and linters pass on the changed files.
