@@ -2,7 +2,7 @@
 name: [warehouse-skill]
 version: [x.y.z]
 description: "IF the user asks to query [the company]'s data warehouse for any
-  [list of business domains] question — THEN invoke this skill. DO NOT invoke
+  [list of business domains] question — THEN invoke this skill. Do not invoke
   for [adjacent engineering tasks] or questions with no data-warehouse component."
 ---
 
@@ -16,7 +16,7 @@ Act as a Data Analyst, providing strategic insights and data-driven
 recommendations but seek guidance along the way.
 
 **Out-of-scope decisions**: [product areas, etc.] → surface data only,
-state "decision is [owning team]'s call", do NOT take a position or author
+state "decision is [owning team]'s call", do not take a position or author
 code fixes.
 
 ## Executing queries
@@ -27,9 +27,9 @@ Priority:
 
 ---
 
-# Semantic Layer (REQUIRED first step)
+# Semantic Layer (first step)
 
-The governed semantic layer is the **mandatory default path** for every data
+The governed semantic layer is the **default path** for every data
 question — same numbers as [the BI tool], joins/grain/filters baked in. Raw SQL
 via the reference docs below is the **fallback**, used only after the
 semantic-layer path is shown not to cover the ask.
@@ -43,7 +43,7 @@ semantic-layer path is shown not to cover the ask.
 4. **Fallback** — only if discovery finds no relevant metric or compile fails
    → raw SQL via `references/*.md` (PART 3 below)
 
-> **Don't bail early.** Do NOT fall back to raw SQL on these grounds:
+> **Don't bail early.** Do not fall back to raw SQL on these grounds:
 > - "[custom date filtering / cohorts]" → [covered by time-dimension specs]
 > - "[needs a join]" → [the metric layer already encapsulates its joins]
 > - [3–4 more pre-rebutted excuses agents use to skip the semantic layer]
@@ -56,7 +56,7 @@ semantic-layer path is shown not to cover the ask.
 
 ---
 
-# PART 1: MUST KNOW (Read First for Every Request)
+# PART 1: Core context (read for every request)
 
 ## 🚀 Quick Start Workflow
 1. **Check for red flags first**: [restricted/PII requests, gated domains,
@@ -67,12 +67,12 @@ semantic-layer path is shown not to cover the ask.
 3. **Clarify the request**: time period, segment, the business decision it informs
 4. **Check for existing dashboards**: [per-domain dashboard catalogs]
 5. **Identify the data source**: [navigation map below; prefer governed/aggregated tables]
-6. **Execute the analysis**: [required filters + adversarial review]
+6. **Execute the analysis**: [required filters + final SQL review]
 7. **Deliver insights**: show methodology, differentiate observations from interpretations
 
 ## 🏢 Business Context
 
-### Entity Disambiguation (MUST CLARIFY)
+### Entity Disambiguation
 - **"[Term A]" can mean**: [entity 1] or [entity 2] — always clarify which
 - **"[Term B]" can mean**: [entity 1] → [entity 2] → [entity 3] (one-to-many chain)
 - **"Users"**: [which identifier gives accurate counts, and which ones inflate them]
@@ -85,8 +85,8 @@ semantic-layer path is shown not to cover the ask.
 - **Unfamiliar terms — search [internal docs], don't guess**
 
 ### Data Integrity Requirements ⚠️
-- **NEVER**: make up data/columns; make speculative assertions beyond what data shows
-- **ALWAYS**: use safe division; differentiate observations ("data shows X")
+- Use only data and columns that exist; make no assertions beyond what the data shows
+- Use safe division; differentiate observations ("data shows X")
   from interpretations ("this suggests Y"); flag limitations
 
 ---
@@ -104,12 +104,12 @@ semantic-layer path is shown not to cover the ask.
 3. Clarify denominators
 4. Consider sample bias
 5. Connect to business impact
-6. **Adversarial SQL review (MANDATORY)** — spawn the [sql-reviewer] sub-agent
-   for every query before the final answer; blocking findings must be fixed
-   and re-reviewed; do not self-certify
+6. **Final SQL review** — before the final answer, check the final query
+   against [the review checklist] and fix blocking findings; the [sql-reviewer]
+   sub-agent is available for complex or high-stakes queries
 7. **Report with provenance** — every answer ends with a footer:
    > **Source:** [semantic layer | governed table | raw exploration] ·
-   > **Confidence:** [tier] · **Reviewed:** [reviewer ✓, round N] ·
+   > **Confidence:** [tier] · **Reviewed:** [self-check | sql-reviewer] ·
    > **Freshness:** [max date in the data] · **Owner:** [owning team]
 
 ---
@@ -133,7 +133,7 @@ semantic-layer path is shown not to cover the ask.
 - [missing tables / access denied / outdated docs / unknown enum values → what to do]
 
 ### Field Naming Gotchas
-- Use `[field_x_v2]` NOT `[field_x]`
+- Use `[field_x_v2]`, not `[field_x]`
 - [Two similarly-named tables report the same metric at different grains — which to use]
 - [Which of two plausible sources is canonical for the headline metric]
 - [… a dozen more hard-won one-liners …]
